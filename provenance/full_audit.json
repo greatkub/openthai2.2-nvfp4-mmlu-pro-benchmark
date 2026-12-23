@@ -1,0 +1,359 @@
+{
+  "generated_at_utc": "2026-12-23T15:19:07.657299+00:00",
+  "kind": "independent_completed_full_benchmark_artifact_audit",
+  "evidence_type": "Actual completed full MMLU-Pro artifacts; independent execution of AST-extracted official parser and two-pass scoring functions.",
+  "audit_passed": true,
+  "fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "independent_scoring": {
+    "official_source": {
+      "path": "references/evaluate_from_local.py",
+      "sha256": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+      "bytes": 10809
+    },
+    "official_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+    "functions": [
+      "extract_again",
+      "extract_answer",
+      "extract_final",
+      "save_res"
+    ],
+    "python_fallback_seed": 12345,
+    "category_order": "sorted names; original pinned test row order within each category",
+    "scoring_calls_per_category": 2,
+    "individual_official_predictions_verified": 12032,
+    "fallback_rng_draws_across_both_passes": 40,
+    "strict_correct": 9530,
+    "strict_incorrect": 2502,
+    "official_correct": 9531,
+    "official_incorrect": 2501,
+    "denominator": 12032,
+    "strict_accuracy": 0.7920545212765957,
+    "official_accuracy": 0.7921376329787234,
+    "official_original_epsilon_score": 0.7921376329128875
+  },
+  "completeness": {
+    "pinned_dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "test_questions": 12032,
+    "unique_journal_question_ids": 12032,
+    "unique_prediction_question_ids": 12032,
+    "unique_actual_request_ids": 12032,
+    "journal_attempts": 12032,
+    "attempts_per_question": 1,
+    "successful_questions": 12032,
+    "failed_attempts": 0,
+    "unattempted_questions": 0,
+    "exact_id_set_matches_pinned_test": true,
+    "categories": 14,
+    "category_counts": {
+      "biology": 717,
+      "business": 789,
+      "chemistry": 1132,
+      "computer science": 410,
+      "economics": 844,
+      "engineering": 969,
+      "health": 818,
+      "history": 381,
+      "law": 1101,
+      "math": 1351,
+      "other": 924,
+      "philosophy": 499,
+      "physics": 1299,
+      "psychology": 798
+    },
+    "invalid_answers": 21,
+    "unparseable_answers": 20,
+    "parsed_out_of_option_range_answers": 1,
+    "truncated_answers": 161,
+    "unparseable_question_ids": [
+      314,
+      3084,
+      4479,
+      4617,
+      7180,
+      7767,
+      7968,
+      8080,
+      8201,
+      8407,
+      8418,
+      8531,
+      8573,
+      8601,
+      8744,
+      8945,
+      8952,
+      9615,
+      9746,
+      12103
+    ],
+    "out_of_option_range_question_ids": [
+      11614
+    ],
+    "all_failed_invalid_and_truncated_cases_retained_in_denominator": true
+  },
+  "protocol_checks": {
+    "all_frozen_source_code_and_config_hashes_verified": {
+      "benchmark.py": true,
+      "official.py": true,
+      "prepare.py": true,
+      "config.yaml": true
+    },
+    "frozen_source_manifest": {
+      "path": "checkpoints/source_code_hashes.json",
+      "sha256": "d6eeb1dc49352083a1ca5f1b704acc7354a0da92703d26a8281798e66d8329f4",
+      "bytes": 530
+    },
+    "all_pinned_parquet_and_official_source_sha256_pins_verified": true,
+    "prepared_and_raw_dataset_file_hashes_verified": true,
+    "all_gold_question_text_options_categories_and_answer_indices_match_pinned_test": true,
+    "all_raw_prompt_hashes_match_frozen_preparation_manifest": true,
+    "all_12032_prompts_regenerated_with_five_validation_demonstrations_and_no_test_answer_or_cot": true,
+    "all_actual_request_parameters_equal_frozen_expected": true,
+    "request_parameters": {
+      "model": "OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "temperature": 0,
+      "max_tokens": 2048,
+      "seed": 12345,
+      "stop": [
+        "Question:"
+      ],
+      "top_p": 1.0,
+      "top_k": -1,
+      "repetition_penalty": 1.0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "n": 1,
+      "stream": false
+    },
+    "all_request_prompt_token_counts_match_prevalidated_native_token_counts": true,
+    "rendered_native_token_manifest": {
+      "path": "checkpoints/rendered_prompt_tokens.json",
+      "sha256": "030f078f21c66e50f1c70738ac9a520b176f166e396e34edc53c981b98e4ae95",
+      "bytes": 1504971
+    },
+    "validation_checkpoint": {
+      "path": "checkpoints/validation.json",
+      "sha256": "0919cc5d7976694c30d0c226618b46ebc845ff78a2669e1d372ae1f152603040",
+      "bytes": 930
+    },
+    "native_reasoning_or_thinking_tags_detected": 0,
+    "actual_concurrency_values": [
+      32
+    ],
+    "model_repository": "iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+    "model_revision": "bdd53243ed1491a4d93299df7e3c4d43bac3b0dc",
+    "engine_image": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67"
+  },
+  "quick_reuse": {
+    "reused_quick_questions": 140,
+    "new_full_phase_requests": 11892,
+    "all_reused_response_texts_predictions_request_ids_usage_and_prompt_parameters_identical": true,
+    "quick_cost_included_exactly_once": true,
+    "quick_elapsed_seconds": 393.07470551598817
+  },
+  "measured_performance": {
+    "full_elapsed_including_reused_quick_seconds": 21066.15269218292,
+    "new_full_inference_active_seconds": 20673.077986666933,
+    "pipeline_wall_seconds_including_validation_and_calibration": 22974.32749,
+    "pipeline_started_at_utc": "2026-12-23T08:33:17.611802+00:00",
+    "pipeline_finished_at_utc": "2026-12-23T14:56:11.939292+00:00",
+    "total_prompt_tokens_including_reused_quick": 17038535,
+    "total_completion_tokens_including_reused_quick": 3710912,
+    "new_full_prompt_tokens": 16840942,
+    "new_full_completion_tokens": 3667032,
+    "input_tokens_per_second_new_full_inference": 814.6315711120297,
+    "output_tokens_per_second_new_full_inference": 177.3820038972932,
+    "average_generated_tokens_all_questions": 308.42021276595744,
+    "peak_all_host_unified_memory_bytes": 97783939072,
+    "mean_gpu_utilization_percent": 95.58518814252919,
+    "uninterrupted": true
+  },
+  "categories": [
+    {
+      "category": "biology",
+      "questions": 717,
+      "strict_correct": 642,
+      "official_correct": 642,
+      "official_incorrect": 75,
+      "invalid": 1,
+      "truncated": 5
+    },
+    {
+      "category": "business",
+      "questions": 789,
+      "strict_correct": 666,
+      "official_correct": 666,
+      "official_incorrect": 123,
+      "invalid": 1,
+      "truncated": 5
+    },
+    {
+      "category": "chemistry",
+      "questions": 1132,
+      "strict_correct": 952,
+      "official_correct": 952,
+      "official_incorrect": 180,
+      "invalid": 2,
+      "truncated": 51
+    },
+    {
+      "category": "computer science",
+      "questions": 410,
+      "strict_correct": 338,
+      "official_correct": 338,
+      "official_incorrect": 72,
+      "invalid": 0,
+      "truncated": 3
+    },
+    {
+      "category": "economics",
+      "questions": 844,
+      "strict_correct": 717,
+      "official_correct": 717,
+      "official_incorrect": 127,
+      "invalid": 1,
+      "truncated": 1
+    },
+    {
+      "category": "engineering",
+      "questions": 969,
+      "strict_correct": 658,
+      "official_correct": 658,
+      "official_incorrect": 311,
+      "invalid": 2,
+      "truncated": 26
+    },
+    {
+      "category": "health",
+      "questions": 818,
+      "strict_correct": 622,
+      "official_correct": 622,
+      "official_incorrect": 196,
+      "invalid": 0,
+      "truncated": 2
+    },
+    {
+      "category": "history",
+      "questions": 381,
+      "strict_correct": 269,
+      "official_correct": 269,
+      "official_incorrect": 112,
+      "invalid": 0,
+      "truncated": 0
+    },
+    {
+      "category": "law",
+      "questions": 1101,
+      "strict_correct": 664,
+      "official_correct": 664,
+      "official_incorrect": 437,
+      "invalid": 0,
+      "truncated": 0
+    },
+    {
+      "category": "math",
+      "questions": 1351,
+      "strict_correct": 1206,
+      "official_correct": 1207,
+      "official_incorrect": 144,
+      "invalid": 12,
+      "truncated": 55
+    },
+    {
+      "category": "other",
+      "questions": 924,
+      "strict_correct": 682,
+      "official_correct": 682,
+      "official_incorrect": 242,
+      "invalid": 0,
+      "truncated": 0
+    },
+    {
+      "category": "philosophy",
+      "questions": 499,
+      "strict_correct": 367,
+      "official_correct": 367,
+      "official_incorrect": 132,
+      "invalid": 0,
+      "truncated": 0
+    },
+    {
+      "category": "physics",
+      "questions": 1299,
+      "strict_correct": 1091,
+      "official_correct": 1091,
+      "official_incorrect": 208,
+      "invalid": 2,
+      "truncated": 13
+    },
+    {
+      "category": "psychology",
+      "questions": 798,
+      "strict_correct": 656,
+      "official_correct": 656,
+      "official_incorrect": 142,
+      "invalid": 0,
+      "truncated": 0
+    }
+  ],
+  "source_artifacts": {
+    "journal": {
+      "path": "results/full/journal.jsonl",
+      "sha256": "761b25ec80c5c5d34dee9807a54b1beab962ade86e482ada25b9f72414f0d9e9",
+      "bytes": 27620408
+    },
+    "predictions": {
+      "path": "results/full/predictions.jsonl",
+      "sha256": "c9a318a32ce6ff9b5d8a0a15b9a1542a32a6ecc8ad614abe9206d935471709c3",
+      "bytes": 33328708
+    },
+    "summary": {
+      "path": "results/full/summary.json",
+      "sha256": "61b10f1d824997f590bbfa8e3b98f5599aece09382348cd14a371a5c78bc5ca9",
+      "bytes": 7831,
+      "original_sha256": "8dc8f2cee7a79e99037a9263234ee25fa7dface3cd6273687ddd83d19b46b052"
+    },
+    "category_scores": {
+      "path": "results/full/category_scores.csv",
+      "sha256": "698175dd76b89d167b8a30940bbd7cbb254641393ed256f1000e2d1e2bf458d3",
+      "bytes": 1157
+    },
+    "performance": {
+      "path": "results/performance.csv",
+      "sha256": "54f9d1bab29abeeb1781ae414806d37b62d145824c1fd5c4ebd7d5fd03486c47",
+      "bytes": 1660300
+    },
+    "raw_test": {
+      "path": "data/test.jsonl",
+      "sha256": "3f22e18b9e944d8b76c92a32bfc7c872b5a6c2286eac68e819bad324008a98a0",
+      "bytes": 9535676
+    },
+    "prepared": {
+      "path": "data/prepared.jsonl",
+      "sha256": "6536e1250d066402f6f695b8d506835a724bd8d8e178a0a89873565efd96efa7",
+      "bytes": 70044789
+    }
+  },
+  "operation_scope": {
+    "new_inference_requests": 0,
+    "tokenization_api_requests": 0,
+    "evaluation_config_or_source_edits": 0,
+    "model_weight_changes": 0,
+    "runtime_changes": 0,
+    "weight_file_rehash_performed_by_this_audit": false,
+    "write_scope": "Derived provenance/full_audit.json only; scorer scratch files in temporary directory."
+  },
+  "limitations": [
+    "The chat-completion responses do not expose actual input token IDs. Their usage counts match the intact prevalidated native-token hash manifest for every question; per-request token identity cannot be proven from usage and response text alone.",
+    "Observed cross-concurrency output variation remains documented in provenance/batch_reproducibility.json. This completed run used concurrency32 throughout; no accuracy-based request retry or concurrency selection occurred.",
+    "This independently conducted benchmark reports measured scores for the recorded hardware, model, and configuration.",
+    "The audit verifies the existing pinned data, source/config checksums and recorded model revision. It does not issue inference, modify weights/runtime, or rehash the entire model weight set."
+  ],
+  "post_run_metadata_maintenance": {
+    "updated_at_utc": "2026-12-23T15:35:07.781844+00:00",
+    "note": "Non-benchmark assessment fields were removed after execution. Recorded predictions, scores, and performance measurements are unchanged; summary hash now identifies the current representation."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-12-23T08:33:17.611802+00:00",
+  "finished_at": "2026-12-23T14:56:11.939292+00:00",
+  "command": "pipeline",
+  "interrupted": false,
+  "publication_note": "Archived benchmark-process timestamps; no live PID or local project path is published."
+}

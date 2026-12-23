@@ -1,0 +1,19 @@
+{
+  "fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "performance": {
+    "active_elapsed_seconds": 167.83902589802165,
+    "prompt_tokens": 79512,
+    "completion_tokens": 18623,
+    "completed": 56,
+    "failed": 0,
+    "input_tokens_per_second": 473.73964174643856,
+    "output_tokens_per_second": 110.95750764971231,
+    "peak_unified_memory_bytes": 96542261248,
+    "mean_gpu_utilization": 95.37349397590361,
+    "gpu_utilization_sum": 7916.0,
+    "gpu_utilization_samples": 83
+  },
+  "concurrency": 32,
+  "updated_at": "2026-12-23T09:04:30.280613+00:00",
+  "reused_quick_elapsed_seconds": 0
+}

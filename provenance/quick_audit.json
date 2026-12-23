@@ -1,0 +1,295 @@
+{
+  "generated_at_utc": "2026-12-23T09:13:18.032788+00:00",
+  "kind": "independent_quick_benchmark_artifact_audit",
+  "evidence_type": "Actual completed quick benchmark artifacts; no inference was issued by this audit.",
+  "fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "independent_scoring": {
+    "method": "AST extracted and executed only extract_answer/extract_again/extract_final/save_res from the pinned official local evaluator; two scorer calls per sorted category in original dataset order.",
+    "official_ast_source": {
+      "path": "references/evaluate_from_local.py",
+      "sha256": "d0a4ae51b80efa8f99713a21253ad5542913ef2ac9915e95d40c8a62174e9401",
+      "bytes": 10809
+    },
+    "reference_revision": "f418b116db00b065c2aea046518d8fcf74d39872",
+    "strict_correct": 101,
+    "official_correct": 101,
+    "incorrect": 39,
+    "denominator": 140,
+    "strict_accuracy": 0.7214285714285714,
+    "official_accuracy": 0.7214285714285714,
+    "counts_match_prediction_flags_and_summary": true
+  },
+  "dataset_and_requests": {
+    "unique_questions": 140,
+    "attempts": 140,
+    "attempts_per_question": 1,
+    "categories": 14,
+    "questions_per_category": 10,
+    "category_counts": {
+      "biology": 10,
+      "business": 10,
+      "chemistry": 10,
+      "computer science": 10,
+      "economics": 10,
+      "engineering": 10,
+      "health": 10,
+      "history": 10,
+      "law": 10,
+      "math": 10,
+      "other": 10,
+      "philosophy": 10,
+      "physics": 10,
+      "psychology": 10
+    },
+    "failed_questions": 0,
+    "invalid_answers": 0,
+    "truncated_answers": 2,
+    "truncated_question_ids": [
+      339,
+      8741
+    ],
+    "gold_answer_indices_and_official_preprocessed_options_match_pinned_dataset": true,
+    "raw_prompts_regenerated_from_validation_and_target_question_options_without_test_answer_or_test_cot": true,
+    "all_raw_prompt_sha256_values_match_frozen_prepared_data": true,
+    "all_request_generation_and_thinking_parameters_match_frozen_configuration": true,
+    "temperature": 0,
+    "seed": 12345,
+    "max_tokens": 2048,
+    "enable_thinking": false,
+    "native_reasoning_detected": 0,
+    "rendered_token_manifest_sha256_verified": true,
+    "all_request_prompt_token_counts_match_prevalidated_native_counts": true,
+    "prepared_data_sha256": "6536e1250d066402f6f695b8d506835a724bd8d8e178a0a89873565efd96efa7"
+  },
+  "measured_quick_performance": {
+    "prompt_tokens": 197593,
+    "completion_tokens": 43880,
+    "average_generated_tokens": 313.42857142857144,
+    "elapsed_seconds": 393.07470551598817,
+    "input_tokens_per_second": 502.68561478821226,
+    "output_tokens_per_second": 111.63272371443702,
+    "peak_all_host_unified_memory_used_bytes": 96554795008,
+    "mean_gpu_utilization_percent": 96.0,
+    "selected_concurrency": 32
+  },
+  "quick_based_duration_estimate": {
+    "formula": "measured_quick_elapsed_seconds * 12032 / 140; remaining estimate subtracts the reused quick cost",
+    "estimated_full_duration_seconds": 33781.96326263121,
+    "estimated_remaining_after_140_reused_quick_questions_seconds": 33388.88855711522,
+    "limitation": "This is a preliminary extrapolation, not a guaranteed duration or a newly measured current full-run ETA."
+  },
+  "category_scores": [
+    {
+      "category": "biology",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "business",
+      "expected_questions": 10,
+      "strict_correct": 10,
+      "official_correct": 10,
+      "strict_accuracy": 1.0,
+      "official_accuracy": 1.0,
+      "invalid_answers": 0,
+      "truncated_answers": 1
+    },
+    {
+      "category": "chemistry",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "computer science",
+      "expected_questions": 10,
+      "strict_correct": 8,
+      "official_correct": 8,
+      "strict_accuracy": 0.8,
+      "official_accuracy": 0.8,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "economics",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "engineering",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "health",
+      "expected_questions": 10,
+      "strict_correct": 8,
+      "official_correct": 8,
+      "strict_accuracy": 0.8,
+      "official_accuracy": 0.8,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "history",
+      "expected_questions": 10,
+      "strict_correct": 6,
+      "official_correct": 6,
+      "strict_accuracy": 0.6,
+      "official_accuracy": 0.6,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "law",
+      "expected_questions": 10,
+      "strict_correct": 5,
+      "official_correct": 5,
+      "strict_accuracy": 0.5,
+      "official_accuracy": 0.5,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "math",
+      "expected_questions": 10,
+      "strict_correct": 6,
+      "official_correct": 6,
+      "strict_accuracy": 0.6,
+      "official_accuracy": 0.6,
+      "invalid_answers": 0,
+      "truncated_answers": 1
+    },
+    {
+      "category": "other",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "philosophy",
+      "expected_questions": 10,
+      "strict_correct": 8,
+      "official_correct": 8,
+      "strict_accuracy": 0.8,
+      "official_accuracy": 0.8,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "physics",
+      "expected_questions": 10,
+      "strict_correct": 7,
+      "official_correct": 7,
+      "strict_accuracy": 0.7,
+      "official_accuracy": 0.7,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    },
+    {
+      "category": "psychology",
+      "expected_questions": 10,
+      "strict_correct": 8,
+      "official_correct": 8,
+      "strict_accuracy": 0.8,
+      "official_accuracy": 0.8,
+      "invalid_answers": 0,
+      "truncated_answers": 0
+    }
+  ],
+  "full_continuation_snapshot": {
+    "captured_at_utc": "2026-12-23T09:13:18.032788+00:00",
+    "phase": "full",
+    "status": "RUNNING",
+    "concurrency": 32,
+    "expected_questions": 12032,
+    "journal_unique_successful_records": 203,
+    "reused_quick_records": 140,
+    "new_successful_records": 63,
+    "failed_records": 0,
+    "reused_quick_responses_and_request_ids_identical_to_quick_journal": true,
+    "journal_sha256_at_snapshot": "d51e09d8d6f934b4eac3b5f556d22ff722b78a3a0945ad701aae7e854a791c8b",
+    "progress_snapshot": {
+      "timestamp": "2026-12-23T09:12:14.238513+00:00",
+      "pid": 1458350,
+      "phase": "full",
+      "status": "RUNNING",
+      "concurrency": 32,
+      "completed": 172,
+      "failed": 0,
+      "expected": 12032,
+      "running_accuracy": 0.7325581395348837,
+      "elapsed_seconds": 460.3552959159715,
+      "eta_seconds": 31743.103543973386,
+      "fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042"
+    },
+    "limitation": "Counts and full-journal SHA256 describe this captured snapshot; the persistent full benchmark continues appending results. Progress summaries commit by batch and can lag durable journal records."
+  },
+  "software_validation_separate_from_model_results": {
+    "total_tests_passed": 27,
+    "core_protocol_recovery_tests_passed": 19,
+    "launcher_resume_tests_passed": 8,
+    "core_test_log": {
+      "path": "logs/validation_tests.log",
+      "sha256": "96b9d2be4c8b030bf14ad98a85ae07e094f3e1fd67835fcfc13d2f22dd9719a0",
+      "bytes": 3269
+    },
+    "launcher_test_log": {
+      "path": "logs/launcher_resume_tests.log",
+      "sha256": "a2486492a8f888ec996e4cac1dd72891672e203aa9b35bdbebba0aca45748b6b",
+      "bytes": 1386
+    },
+    "scope": "Synthetic loopback/temporary-fixture tests and official-source parity tests; synthetic scores were never written into actual benchmark result directories."
+  },
+  "source_quick_artifacts": {
+    "journal": {
+      "path": "results/quick/journal.jsonl",
+      "sha256": "6c884a045fb77d2c54829a94dce0a5b0d0310cff1dec7b1cc159ffa07d72fe96",
+      "bytes": 334646
+    },
+    "predictions": {
+      "path": "results/quick/predictions.jsonl",
+      "sha256": "5c019fc26261c18b45ddba39ee9b4df6745de1b0795edab379e32534e8fb308a",
+      "bytes": 405556
+    },
+    "summary": {
+      "path": "results/quick/summary.json",
+      "sha256": "e2a7595decf4e12e02f6be9eab2604129d06b23bde7e7decb1da429a838e2216",
+      "bytes": 7378,
+      "original_sha256": "2a14111ea0ec5763a68686cfb1ec5aac4b27c151f7ebac495fa3698f3435480b"
+    }
+  },
+  "limitations": [
+    "Request token counts match prevalidated native token counts; chat completion responses do not expose actual input token IDs.",
+    "Calibration concurrency1 versus4 produced different outputs despite identical frozen prompts and request parameters; see provenance/batch_reproducibility.json. No unproven numerical/runtime mechanism is asserted by this audit.",
+    "The quick score is preliminary. A full benchmark requires all 12,032 questions, a validated protocol, and no unresolved execution failures."
+  ],
+  "audit_passed": true,
+  "post_run_metadata_maintenance": {
+    "updated_at_utc": "2026-12-23T15:35:07.787836+00:00",
+    "note": "Non-benchmark assessment fields were removed after execution. Recorded predictions, scores, and performance measurements are unchanged; summary hash now identifies the current representation."
+  }
+}

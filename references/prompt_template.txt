@@ -1,0 +1,33 @@
+Primary request protocol:
+  Local /v1/chat/completions
+  messages = [{"role": "user", "content": OFFICIAL_FIVE_SHOT_PROMPT}]
+  chat_template_kwargs = {"enable_thinking": false}
+  temperature = 0; seed = 12345; max_tokens = 2048; stop = ["Question:"]
+
+OFFICIAL_FIVE_SHOT_PROMPT (literal template text is in cot_prompt_lib/initial_prompt.txt):
+The following are multiple choice questions (with answers) about {category}. Think step by step and then finish your answer with "the answer is (X)" where X is the correct letter choice.
+
+[The exact trailing newlines in the original initial_prompt.txt are preserved.]
+
+Repeat for each of the five category validation rows, in dataset order:
+Question:
+{validation question}
+Options:
+A. {first validation option}
+B. {second validation option}
+...
+{validation cot_content, replacing the exact prefix A: Let's think step by step. with Answer: Let's think step by step.}
+
+Question:
+{unchanged current test question}
+Options:
+A. {first test option}
+B. {second test option}
+...
+Answer: Let's think step by step.
+
+Only exact options equal to N/A are removed, following the upstream evaluator.
+No current test answer or test cot_content is used while constructing this text.
+The exact 12,032 rendered source texts and their hashes are in data/prepared.jsonl.
+Rendered native-chat token hashes are in checkpoints after validation.
+The native Qwen4 reasoning-off wrapper is an explicit deviation from upstream raw completion.

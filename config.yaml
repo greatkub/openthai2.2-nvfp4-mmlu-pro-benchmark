@@ -1,0 +1,67 @@
+{
+  "model": {
+    "repository": "iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+    "revision": "bdd53243ed1491a4d93299df7e3c4d43bac3b0dc",
+    "served_model_name": "OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+    "quantization": "published ModelOpt MIXED_PRECISION: NVFP4 routed experts, FP8 n-gram table, BF16 remaining tensors"
+  },
+  "dataset": {
+    "repository": "TIGER-Lab/MMLU-Pro",
+    "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "expected_test_questions": 12032,
+    "expected_validation_questions": 70,
+    "expected_categories": 14
+  },
+  "official": {
+    "repository": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+    "revision": "f418b116db00b065c2aea046518d8fcf74d39872"
+  },
+  "engine": {
+    "endpoint": "http://127.0.0.1:18083",
+    "image": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+    "max_model_len": 16384,
+    "max_num_seqs": 32,
+    "gpu_memory_utilization": 0.6,
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": true
+  },
+  "evaluation": {
+    "few_shot": 5,
+    "temperature": 0,
+    "max_tokens": 2048,
+    "seed": 12345,
+    "top_p": 1.0,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "stop": [
+      "Question:"
+    ],
+    "prompt_mode": "official_five_shot_in_native_chat_thinking_disabled",
+    "native_thinking": "Native Qwen4 chat protocol, one user message containing the unchanged official five-shot prompt, chat_template_kwargs.enable_thinking=False. Native reasoning is checked in smoke and every response.",
+    "deviations": [
+      "All five validation demonstrations are retained as requested; the official local script may reduce their count to fit its 4096-token context. Context here is 16384, with every prompt length validated before scoring.",
+      "Native Qwen4 chat wrapper surrounds the unchanged official five-shot prompt to explicitly disable thinking. The official local script instead sends raw completions without a chat wrapper. All request kwargs and rendered token hashes are recorded.",
+      "Persistent local HTTP chat requests replace the official in-process vLLM batching; greedy decoding, stop string, maximum output tokens and answer extraction are preserved.",
+      "Strict accuracy counts unparseable outputs as incorrect. Official-style fallback reproduces both scoring passes per category; the original epsilon-denominator score is also reported separately."
+    ]
+  },
+  "execution": {
+    "concurrency_candidates": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      32
+    ],
+    "calibration_per_category": 4,
+    "quick_per_category": 10,
+    "max_attempts": 3,
+    "request_timeout_seconds": 900,
+    "telemetry_interval_seconds": 2,
+    "minimum_available_memory_gib": 16,
+    "report_every_questions": 140
+  }
+}

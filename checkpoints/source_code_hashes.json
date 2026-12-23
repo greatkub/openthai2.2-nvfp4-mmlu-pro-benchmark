@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-12-23T15:38:35.640630+00:00",
+  "kind": "current_post_execution_tooling_guard",
+  "sha256": {
+    "benchmark.py": "854b7b3c946447a83d242cf0d098b5421cabfa7524e8c6dbdba4a5fab8bd99fa",
+    "official.py": "bea93bbe7efdfe2f5db614ea2303b88217361e9a15aa84e5a2d05110fc5aebab",
+    "prepare.py": "2b4a9751e94dff85d941bc202d9c0ea8917be718fa0f567dd434b259c6dd486c",
+    "config.yaml": "3fb4dae803dc426e28545cc23a7792541174f16a9a54593c4ce50465342ecb77",
+    "maintenance.py": "2b6b2830b05b95654f5a3a1db62e7fc6d483bd2b544a580a33746a66274f1837",
+    "start.sh": "d3c55e93aa6ae809309fcd597a65f61f75745d51f07a8b7b81e33f4223282748",
+    "resume.sh": "878c1bb2203b536cba99e2d4e20c140fea1b113036803a2add99c8b98cae0eb7",
+    "setup_client.sh": "675f6104c6c185330ff6d4dc9be464ae84d49a65fe58ae286a9629a09a63196e"
+  },
+  "execution_source_manifest": "provenance/execution_source_hashes.json",
+  "note": "Current tooling guard established after execution; original execution digests are preserved separately."
+}

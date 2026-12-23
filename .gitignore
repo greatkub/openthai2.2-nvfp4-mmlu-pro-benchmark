@@ -1,0 +1,21 @@
+runtime/
+.venv/
+.venv-report/
+node_modules
+__pycache__/
+*.tmp
+*.inspect.ndjson
+
+# Local execution state and generated intermediates
+reports/report_data.json
+checkpoints/process.json
+checkpoints/*.lock
+!checkpoints/client-requirements.lock
+checkpoints/*.pid
+checkpoints/engine_container_id
+checkpoints/tmux_session
+logs/benchmark.log
+logs/performance.jsonl
+logs/engine.log
+logs/engine_container.json
+logs/image_inspect.json

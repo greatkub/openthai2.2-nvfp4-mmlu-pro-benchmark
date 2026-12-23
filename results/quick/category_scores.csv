@@ -1,0 +1,15 @@
+category,expected_questions,evaluated_questions,failed_questions,strict_correct,official_correct,invalid_answers,truncated_answers,strict_accuracy,official_accuracy
+biology,10,10,0,7,7,0,0,0.7,0.7
+business,10,10,0,10,10,0,1,1.0,1.0
+chemistry,10,10,0,7,7,0,0,0.7,0.7
+computer science,10,10,0,8,8,0,0,0.8,0.8
+economics,10,10,0,7,7,0,0,0.7,0.7
+engineering,10,10,0,7,7,0,0,0.7,0.7
+health,10,10,0,8,8,0,0,0.8,0.8
+history,10,10,0,6,6,0,0,0.6,0.6
+law,10,10,0,5,5,0,0,0.5,0.5
+math,10,10,0,6,6,0,1,0.6,0.6
+other,10,10,0,7,7,0,0,0.7,0.7
+philosophy,10,10,0,8,8,0,0,0.8,0.8
+physics,10,10,0,7,7,0,0,0.7,0.7
+psychology,10,10,0,8,8,0,0,0.8,0.8

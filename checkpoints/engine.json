@@ -1,0 +1,51 @@
+{
+  "model_repository": "iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+  "model_revision": "bdd53243ed1491a4d93299df7e3c4d43bac3b0dc",
+  "model_architecture": "Qwen4MoeForConditionalGeneration",
+  "quantization": {
+    "checkpoint": "ModelOpt MIXED_PRECISION",
+    "routed_experts": "NVFP4",
+    "ngram_embedding": "FP8 E4M3",
+    "remaining_tensors": "BF16",
+    "kv_cache": "BF16 (auto matches model dtype)",
+    "online_requantization": false,
+    "indexer_cache": "BF16 (auto default in Qwen4Exp QSA indexer)",
+    "activation_precision": "NVFP4 for routed experts (native W4A4 backend)"
+  },
+  "container_repository": "vllm/vllm-openai:qwen4",
+  "container_platform_manifest": "sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+  "container_image_id": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+  "vllm_version": "0.1.dev26393+gf247de72b",
+  "vllm_build_commit": "f247de72ba79b767ef778ec3b8ae042f77f56c13",
+  "torch_version": "2.14.0+cu132",
+  "transformers_version": "5.24.1",
+  "container_cuda_version": "13.2.1",
+  "host_driver_version": "580.178.04",
+  "host_cuda_toolkit_version": "13.0.88",
+  "gpu": "NVIDIA GB10",
+  "compute_capability": "12.1",
+  "architecture": "aarch64",
+  "tiny_gpu_allocation_verified": true,
+  "engine_model_load_verified": true,
+  "actual_expert_backend": "FlashInferExperts [w=nvfp4, a=nvfp4], all 40 routed-expert layers",
+  "loopback_endpoint": "http://127.0.0.1:18083",
+  "max_model_len": 16384,
+  "max_num_seqs": 32,
+  "gpu_memory_utilization": 0.6,
+  "source_urls": [
+    "https://huggingface.co/iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+    "https://docs.vllm.ai/en/latest/models/supported_models/"
+  ],
+  "image_digest": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+  "backend_log_evidence": [
+    "(EngineCore pid=175) INFO 12-23 08:31:53 [ngram_embedding.py:492] Initialized PLE embedding language_model.model.layers.1.ple.ple_embedding.ngram_embedding: quantization_config=ModelOptMixedPrecisionConfig, quantization_method=Qwen4ExpPLEFp8EmbeddingMethod, weight_dtype=torch.float8_e4m3fn, weight_device=cpu, pinned=True",
+    "(EngineCore pid=175) INFO 12-23 08:32:19 [utils.py:418]   linear    |     1 | Qwen4ExpPLEFp8EmbeddingMethod        | language_model.model.layers.[1].ple.ple_embedding.ngram_embedding",
+    "(EngineCore pid=175) INFO 12-23 08:32:19 [utils.py:418]   moe       |    40 | FlashInferExperts [w=nvfp4, a=nvfp4] | language_model.model.layers.[0-39].mlp.experts.routed_experts",
+    "(EngineCore pid=175) INFO 12-23 08:32:19 [model_runner.py:462] Model loading took 22.33 GiB memory and 34.278427 seconds",
+    "(EngineCore pid=175) INFO 12-23 08:33:07 [extensible_kv_cache.py:700] Memory after warmup: 53.22 GiB free, 0.04 GiB committed to the KV cache, 1.16 GiB kept for transient activations (0.85 GiB allocated at peak, 1.16 GiB of torch reservation growth); 934 KV cache blocks (19.99 GiB) fit within the requested 73.01 GiB. Torch may reserve up to 55.37 GiB."
+  ],
+  "model_loaded": true,
+  "model_loading_memory_gib": 22.33,
+  "model_loading_seconds": 34.278427,
+  "ngram_cpu_offload": true
+}

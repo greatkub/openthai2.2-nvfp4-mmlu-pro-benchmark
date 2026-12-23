@@ -1,0 +1,345 @@
+{
+  "kind": "post_execution_artifact_maintenance",
+  "recorded_at_utc": "2026-12-23T15:42:34.499408+00:00",
+  "scope": "Removed non-benchmark assessment metadata and regenerated scientific reports after execution. Original model responses, question IDs, scoring numerators, and performance measurements are preserved.",
+  "changed_artifact_digests": [
+    {
+      "path": "checkpoints/provenance.json",
+      "original_sha256": "7c265b6aff4aea21921d640fa9dae134c43bcdd886734ad493a0d954904725db",
+      "current_sha256": "6bf6500e243e8a06e7ec303db4b155d26fa6e2ea1e4d5ed46923593ba6a5b45d"
+    },
+    {
+      "path": "checkpoints/source_code_hashes.json",
+      "original_sha256": "d6eeb1dc49352083a1ca5f1b704acc7354a0da92703d26a8281798e66d8329f4",
+      "current_sha256": "e1226c01a66f8b50234dd8cf94491e7beb2af5df3b913a2f7ac463f40e2480e5"
+    },
+    {
+      "path": "checkpoints/calibration.json",
+      "original_sha256": "1fbd55f23b053d5519584cd1702d773e7ac5850772f432b9233454c9e742ea54",
+      "current_sha256": "ba1a7d2f7685664fb3f5331ce6194f6af8cec3bd7f3f5bc04e4d75c1341a29ce"
+    },
+    {
+      "path": "provenance/quick_audit.json",
+      "original_sha256": "948fe859502295989fe4e5ab68b3724f374379b2b66d80189b932d7ea8dcbc07",
+      "current_sha256": "d896cc0fd00676808479fd3426c54c2a3c6bdeba6d83b301aca166d04a1bcdbf"
+    },
+    {
+      "path": "provenance/full_audit.json",
+      "original_sha256": "56ded81d8612314b9177e0626ce29522d8e449e93e52a3a433b2a1d3d8bd1bf9",
+      "current_sha256": "f2a7b591d165b3d4ad845891be7711382d2ca944e82a42f4eeae9854981c2e53"
+    },
+    {
+      "path": "results/summary.json",
+      "original_sha256": "8dc8f2cee7a79e99037a9263234ee25fa7dface3cd6273687ddd83d19b46b052",
+      "current_sha256": "61b10f1d824997f590bbfa8e3b98f5599aece09382348cd14a371a5c78bc5ca9"
+    },
+    {
+      "path": "results/calibration-32/summary.json",
+      "original_sha256": "965c324230583433073a4579cd29dd6a33a794a8b419c727ac178151c8962f22",
+      "current_sha256": "e94960821c06c2e7940bc5fcc747121de46f84f74a99505d246160458a5415be"
+    },
+    {
+      "path": "results/calibration-8/summary.json",
+      "original_sha256": "c67d624888efd277f323c054d390e476604fba8a3b26295f8d107214bc86be23",
+      "current_sha256": "806d2d341030a4962f974fc288c2dc7bda285af2835b15a83db0fe3feababa97"
+    },
+    {
+      "path": "results/calibration-4/summary.json",
+      "original_sha256": "408a559a0ba85589d0a3a86eab4667f97c380f37f2e3ec73cf646beac8974538",
+      "current_sha256": "f51753f17efc90d5985c5a097b9228fff5fdb81d00f8191dac36842f7ff6ffed"
+    },
+    {
+      "path": "results/full/summary.json",
+      "original_sha256": "8dc8f2cee7a79e99037a9263234ee25fa7dface3cd6273687ddd83d19b46b052",
+      "current_sha256": "61b10f1d824997f590bbfa8e3b98f5599aece09382348cd14a371a5c78bc5ca9"
+    },
+    {
+      "path": "results/calibration-12/summary.json",
+      "original_sha256": "e39f29cf9df983ed5e4ad55fdfe9a575a57d2789a167294265a6b20b495fb747",
+      "current_sha256": "af139e350428b5aa4030279ab1894b2d8dda8dc7ffb7b265b88fff9db7cc5d3b"
+    },
+    {
+      "path": "results/calibration-16/summary.json",
+      "original_sha256": "16d696f26ef58025c01fdcf3d4e06586a94fb8b4ee70aaa15c0759070d86c51a",
+      "current_sha256": "db3630b09b046fd098a4dfd6d8ea292d9be9fee521eea1f9d26d95065c390260"
+    },
+    {
+      "path": "results/calibration-1/summary.json",
+      "original_sha256": "46e0d76c9ad3b39310b506fc7c8f0bfa209bdc8424904147ffe533a3c440e0dc",
+      "current_sha256": "9ee61601a1ebcfd27c998bc37135c5373cae7f59330dfa716a815900960888d2"
+    },
+    {
+      "path": "results/quick/summary.json",
+      "original_sha256": "2a14111ea0ec5763a68686cfb1ec5aac4b27c151f7ebac495fa3698f3435480b",
+      "current_sha256": "e2a7595decf4e12e02f6be9eab2604129d06b23bde7e7decb1da429a838e2216"
+    },
+    {
+      "path": "logs/validation_tests.log",
+      "original_sha256": "96b9d2be4c8b030bf14ad98a85ae07e094f3e1fd67835fcfc13d2f22dd9719a0",
+      "current_sha256": "132c81be0786bded5ffc234afe6d2506ac335e52365d1039b8e38923761ec86c"
+    },
+    {
+      "path": "logs/report.log",
+      "original_sha256": "25e684b7e80b2de17e2a0f7ad7ef2a29d7f30ce1d2fcfaf64b79c10e40b9b604",
+      "current_sha256": "4636e2b72143f402865bbed7f7c11209dcbc9b466162766e711bb20d83cc26a1"
+    },
+    {
+      "path": "logs/benchmark.log",
+      "original_sha256": "85c0dbbeabbdecffc58e862c322ab8d3544fb5c4a5df8491f693ff7626ee423f",
+      "current_sha256": "2eb20819f2272c5f93167d5b17a186a47d96f0eba9465d3a9ddacbac8ccc5b35"
+    },
+    {
+      "path": "reports/report_data.json",
+      "original_sha256": "a5201aa66b72743ee0eea3890858e26c4dfc2251f4c3405ca0b55135ba3b43b8",
+      "current_sha256": "19b4bbe21ccf27a228635ae3a21a72533fd9c6bd3a9e2d9150be0e0d0623d96b"
+    },
+    {
+      "path": "reports/benchmark_report.md",
+      "original_sha256": "c7779b11a59b88ab9b89e7052c4345c30c09c0d7bd4803796e611f12c773b8e8",
+      "current_sha256": "bae1a0ccf8b5c2b6347e96bd5c861c83d51f80d8516ef4ca8c0e2eeae34d9d57"
+    },
+    {
+      "path": "reports/benchmark_report.pdf",
+      "original_sha256": "9bb8bc06660243fb1df398292fc0cf85bb000d2bb544b8d879d6d66a445b9c57",
+      "current_sha256": "4160d4b37633cd6415ac88dfd7198a461998088637d07a44148f6943871b3ed1"
+    },
+    {
+      "path": "reports/benchmark_results.xlsx",
+      "original_sha256": "3282d648d778004ac3d8cafcb996c6dbfc0f8b791369e240d8e97856cd821882",
+      "current_sha256": "33a307370a4cec271030559fd35529959c04b1df51857fa065b8ff73d094992a"
+    },
+    {
+      "path": "reports/full/benchmark_report.md",
+      "original_sha256": "c7779b11a59b88ab9b89e7052c4345c30c09c0d7bd4803796e611f12c773b8e8",
+      "current_sha256": "c9d479e4649e964acb08c31ba524f3c28d3e7a35f88862af2b989caa83de01e6"
+    },
+    {
+      "path": "reports/full/benchmark_report.pdf",
+      "original_sha256": "9bb8bc06660243fb1df398292fc0cf85bb000d2bb544b8d879d6d66a445b9c57",
+      "current_sha256": "4160d4b37633cd6415ac88dfd7198a461998088637d07a44148f6943871b3ed1"
+    },
+    {
+      "path": "reports/full/benchmark_results.xlsx",
+      "original_sha256": "3282d648d778004ac3d8cafcb996c6dbfc0f8b791369e240d8e97856cd821882",
+      "current_sha256": "33a307370a4cec271030559fd35529959c04b1df51857fa065b8ff73d094992a"
+    },
+    {
+      "path": "reports/quick/benchmark_report.md",
+      "original_sha256": "9c2d8fc22b89949b4eccda441c40e15fbfeb8edce1aa92662c2e787fe5cd2141",
+      "current_sha256": "faf43ac011001511aa700d85e0ffbf7c85add8d572096f057165864eab295800"
+    },
+    {
+      "path": "reports/quick/benchmark_report.pdf",
+      "original_sha256": "ad631ff76c14faa9ee93db3c45417fca495141b5fb489ffb388ae843f3cd4192",
+      "current_sha256": "50725a0d0b95f4c1913dc453a41d70d6ac70ed9c493b80017f51b64aa9e80d7d"
+    },
+    {
+      "path": "reports/quick/benchmark_results.xlsx",
+      "original_sha256": "50e6b8aceacd01a6c9d8ecd24ba118eb9335b6866a1defe867513715739a6457",
+      "current_sha256": "cf6384c632f3cd4b1d062d835c00724d445610dfb21d8cb58d238687cb1fcdc8"
+    }
+  ],
+  "verification": "provenance/post_execution_verification.json",
+  "execution_sources": "provenance/execution_source_hashes.json",
+  "current_tooling_guard": "checkpoints/source_code_hashes.json",
+  "revision_history": [
+    {
+      "path": "reports/report_data.json",
+      "previous_sha256": "61ec6a3c9b03ac7a4096bca2fb5531468524de3edbdc7c0d8d4e5c01b650c48c",
+      "current_sha256": "39b0fb4f4e432bf4b787d8239e4a863b90fa3af0599ded7ce31212739e3309cd",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/benchmark_report.md",
+      "previous_sha256": "62b0abd616f438c98d5581e87840ced1fad2e18e65d4038394f9c6fa04658a87",
+      "current_sha256": "a737e65c705071bff9598cc876df5a181b86d6eeed4824893d3f64b8e5caa2a1",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/benchmark_report.pdf",
+      "previous_sha256": "a773e4c4725d5f263dd87d039ed583aa5f2cdbcb5622e0fec2d04f62952a257f",
+      "current_sha256": "6e045f70070e34babb3a15d7305efc1f3161dd323a2bf39ff853ad1bc6338518",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/benchmark_results.xlsx",
+      "previous_sha256": "027dabfdbe47053c33f8cf3bd890fe8a200b1466b2bc21cccdf87bb8490e9750",
+      "current_sha256": "3d0be2a0dbbc95fce1169856b2babcef194600f298e6a397c2d1b25a761c8383",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/full/benchmark_report.md",
+      "previous_sha256": "62b0abd616f438c98d5581e87840ced1fad2e18e65d4038394f9c6fa04658a87",
+      "current_sha256": "8b410e12f7491effa88cce4a663bb17fc0b0eb7b53a269593b94850a74079339",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/full/benchmark_report.pdf",
+      "previous_sha256": "a773e4c4725d5f263dd87d039ed583aa5f2cdbcb5622e0fec2d04f62952a257f",
+      "current_sha256": "6e045f70070e34babb3a15d7305efc1f3161dd323a2bf39ff853ad1bc6338518",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/full/benchmark_results.xlsx",
+      "previous_sha256": "027dabfdbe47053c33f8cf3bd890fe8a200b1466b2bc21cccdf87bb8490e9750",
+      "current_sha256": "3d0be2a0dbbc95fce1169856b2babcef194600f298e6a397c2d1b25a761c8383",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/quick/benchmark_report.md",
+      "previous_sha256": "727df3b26be98fe111b9428160ac8d925bd5f727c6cdd1d4cb45761c542fa6d4",
+      "current_sha256": "0e0395aaf9386fcfa9fb621893fd0ec34f03ed126c0c7695ca822286bd8a3f05",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/quick/benchmark_report.pdf",
+      "previous_sha256": "8bfa2a089fadd1823c0b648293b2722f932888d6949f88e58fade4993500f849",
+      "current_sha256": "2b414b2e8738036d60f2e2a39a699141fb05f533932ac84369f9a91c51de01a7",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "reports/quick/benchmark_results.xlsx",
+      "previous_sha256": "04e0e3f14bc5aacb697704eba390e35d72345ecf49480a146e2ecf1888a74798",
+      "current_sha256": "258eb28a5dffbebcd496a235e63217b281fc8416b477d9a7f00eb382924f4b20",
+      "updated_at_utc": "2026-12-23T16:27:59.797315+00:00",
+      "scope": "Reader explanations, navigation, human-readable formatting, and derived full-text workbook display."
+    },
+    {
+      "path": "checkpoints/provenance.json",
+      "previous_sha256": "326ef4b0965dc8a07f88f78aff449f8ee3ea7e8fb388246abce077607fae4f53",
+      "current_sha256": "6bf6500e243e8a06e7ec303db4b155d26fa6e2ea1e4d5ed46923593ba6a5b45d",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/report_data.json",
+      "previous_sha256": "39b0fb4f4e432bf4b787d8239e4a863b90fa3af0599ded7ce31212739e3309cd",
+      "current_sha256": "19b4bbe21ccf27a228635ae3a21a72533fd9c6bd3a9e2d9150be0e0d0623d96b",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/benchmark_report.md",
+      "previous_sha256": "a737e65c705071bff9598cc876df5a181b86d6eeed4824893d3f64b8e5caa2a1",
+      "current_sha256": "bae1a0ccf8b5c2b6347e96bd5c861c83d51f80d8516ef4ca8c0e2eeae34d9d57",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/benchmark_report.pdf",
+      "previous_sha256": "6e045f70070e34babb3a15d7305efc1f3161dd323a2bf39ff853ad1bc6338518",
+      "current_sha256": "4160d4b37633cd6415ac88dfd7198a461998088637d07a44148f6943871b3ed1",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/benchmark_results.xlsx",
+      "previous_sha256": "3d0be2a0dbbc95fce1169856b2babcef194600f298e6a397c2d1b25a761c8383",
+      "current_sha256": "33a307370a4cec271030559fd35529959c04b1df51857fa065b8ff73d094992a",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/full/benchmark_report.md",
+      "previous_sha256": "8b410e12f7491effa88cce4a663bb17fc0b0eb7b53a269593b94850a74079339",
+      "current_sha256": "c9d479e4649e964acb08c31ba524f3c28d3e7a35f88862af2b989caa83de01e6",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/full/benchmark_report.pdf",
+      "previous_sha256": "6e045f70070e34babb3a15d7305efc1f3161dd323a2bf39ff853ad1bc6338518",
+      "current_sha256": "4160d4b37633cd6415ac88dfd7198a461998088637d07a44148f6943871b3ed1",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/full/benchmark_results.xlsx",
+      "previous_sha256": "3d0be2a0dbbc95fce1169856b2babcef194600f298e6a397c2d1b25a761c8383",
+      "current_sha256": "33a307370a4cec271030559fd35529959c04b1df51857fa065b8ff73d094992a",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/quick/benchmark_report.md",
+      "previous_sha256": "0e0395aaf9386fcfa9fb621893fd0ec34f03ed126c0c7695ca822286bd8a3f05",
+      "current_sha256": "faf43ac011001511aa700d85e0ffbf7c85add8d572096f057165864eab295800",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/quick/benchmark_report.pdf",
+      "previous_sha256": "2b414b2e8738036d60f2e2a39a699141fb05f533932ac84369f9a91c51de01a7",
+      "current_sha256": "50725a0d0b95f4c1913dc453a41d70d6ac70ed9c493b80017f51b64aa9e80d7d",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    },
+    {
+      "path": "reports/quick/benchmark_results.xlsx",
+      "previous_sha256": "258eb28a5dffbebcd496a235e63217b281fc8416b477d9a7f00eb382924f4b20",
+      "current_sha256": "cf6384c632f3cd4b1d062d835c00724d445610dfb21d8cb58d238687cb1fcdc8",
+      "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+      "scope": "Public metadata curation and report regeneration; measurement bytes unchanged."
+    }
+  ],
+  "reader_documentation_sha256": {
+    "README.md": "9c4a58d438409d410053e6d219d7c54d943a3baf3b6acf3aa80f83d9ab75dac3",
+    "docs/reading-results.md": "86763b68af628da50ffde70e8f1bc9b5f79e60dc91547b59823f07ae65b30608",
+    "docs/reading-results.th.md": "e5944be4ae98eddddb0f4cdc6688760e7238464094d9a18fe0833e4815023cd9",
+    "docs/reproduction.md": "ab27e77f8a534f2cd648536615c040c70ef05bacc01c5a36be9bb09a1f646dd0",
+    "assets/category_accuracy.svg": "f92f6d0f3723e5096975030276881f533e8d06e46c750b065177c31cadc325ad",
+    "assets/category_accuracy.png": "723e4eb2fcb5ff26ca8690530d61261b9ed2815923a2ec52e052a221ee7fb8b1",
+    "generate_report.py": "bca02710115f159ee2e8f6366b182043ef6d8c98053dc24c873e9ae4f13c144d",
+    "report_workbook.mjs": "17394b2f338a11dbda342233b589d65013d92514aec1ec9e2146d88817b8b69a",
+    "provenance/reader_display_audit.json": "7dc707b9febd174cc846ff3667963a0551eabd51022851397bfe75ff76586451",
+    "docs/reporting.md": "c89a6865a736c820df3ba824122e47c3d3393853a9f23dfdd0661e0b369729b5",
+    "docs/publication.md": "be64b57116c39e18baee5337cf94d2b640b112a269470a05280ac56076c73906",
+    "THIRD_PARTY_NOTICES.md": "23d1021b290718c0a46a08792906986ace1fd94a5d3cba7eda82eec202a4f355"
+  },
+  "reader_update_verification": {
+    "verified_at_utc": "2026-12-23T16:27:59.797315+00:00",
+    "pdf_pages_per_phase": 19,
+    "reader_front_pages": [
+      1,
+      2,
+      3
+    ],
+    "workbook_tabs": [
+      "Summary",
+      "Read me",
+      "Categories",
+      "Calibration",
+      "Performance",
+      "Predictions",
+      "Run"
+    ],
+    "full_question_rows": 12032,
+    "quick_question_rows": 140,
+    "strict_correct": 9530,
+    "official_correct": 9531,
+    "saved_workbooks_reopened": true,
+    "formula_errors": 0,
+    "stored_full_text_spotchecks": [
+      "first",
+      "middle",
+      "last",
+      "control-character example 9572"
+    ],
+    "generation_settings_or_model_outputs_changed": false
+  },
+  "updated_at_utc": "2026-12-23T16:51:48.770401+00:00",
+  "publication_update": {
+    "prepared_at_utc": "2026-12-23T16:51:48.770401+00:00",
+    "record": "provenance/publication.json",
+    "note": "Earlier revision_history entries and reader_update_verification describe the historical presentation updates at their recorded timestamps. Current public-file digests are recorded in publication.json; original execution source and measurement hashes are preserved."
+  }
+}

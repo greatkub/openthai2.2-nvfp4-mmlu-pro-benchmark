@@ -1,0 +1,208 @@
+{
+  "audit_time_utc": "2026-12-23T08:55:31.945515+00:00",
+  "audit_type": "read-only source, environment and completed-artifact inspection; no inference or engine changes",
+  "container_image": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+  "vllm_build_commit": "f247de72ba79b767ef778ec3b8ae042f77f56c13",
+  "findings": {
+    "temperature_zero_preserved_by_chat_request": true,
+    "zero_not_replaced_by_default": true,
+    "zero_temperature_sampling": "greedy argmax; Gumbel noise branch only executes when temperature != 0",
+    "explicit_seed_preserved": true,
+    "batch_invariance_environment": "unset in API server PID1 and engine PID175; default false in envs.py",
+    "batch_dependent_kernel_paths_observed_in_source": [
+      "Qwen4 SM121 low-latency BF16 GEMM selects plan by token batch dimension x.shape[0] and otherwise falls back to torch.nn.functional.linear. These paths are bypassed under VLLM_BATCH_INVARIANT.",
+      "Qwen4 hyperconnection selects fused versus regular math according to token count and batch-invariance flag."
+    ],
+    "observed_variance": {
+      "first_phase": "calibration-1",
+      "second_phase": "calibration-4",
+      "question_count_first": 56,
+      "question_count_second": 56,
+      "shared_question_count": 56,
+      "same_question_id_set": true,
+      "identical_prompt_sha256_count": 56,
+      "identical_request_parameters_count": 56,
+      "identical_response_text_count": 0,
+      "different_parsed_answer_count": 15,
+      "completion_tokens_first": 17948,
+      "completion_tokens_second": 19957
+    },
+    "causal_limit": "Source inspection verifies greedy sampling and shows batch-dependent numerical execution paths. It does not prove the precise cause of the observed response or answer differences; no controlled repeat or kernel ablation was performed.",
+    "interpretation": "Record settings, artifacts and selected concurrency for reproducibility; do not claim bit-identical outputs across concurrency, scheduling, resumes, or repeated runs. Fixed seed and temperature zero alone are insufficient for batch invariance in this engine.",
+    "no_changes_made": "No model, prompt, generation setting, batch-invariance flag, kernel flag or engine configuration was changed during this audit."
+  },
+  "official_reference_urls": [
+    "https://docs.vllm.ai/en/latest/usage/reproducibility/",
+    "https://docs.vllm.ai/en/latest/features/batch_invariance/"
+  ],
+  "sources": [
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "sha256": "3a4fddca7c3c741d7f39dd95e99ba06948eaafcbd19a6362f6eb8eb0e1dd77a3",
+      "excerpts": [
+        {
+          "start": 259,
+          "end": 266,
+          "text": "259:     response_format: AnyResponseFormat | None = None\n260:     seed: int | None = Field(None, ge=_INT64_MIN, le=_INT64_MAX)\n261:     stop: StopParam = []\n262:     stream: bool | None = False\n263:     stream_options: StreamOptions | None = None\n264:     temperature: float | None = None\n265:     top_p: float | None = None\n266:     tools: list[ChatCompletionToolsParam] | None = None"
+        },
+        {
+          "start": 759,
+          "end": 776,
+          "text": "759:     def to_sampling_params(\n760:         self,\n761:         max_tokens: int,\n762:         default_sampling_params: dict,\n763:     ) -> SamplingParams:\n764:         # Priority: user -> server default -> OpenAI default\n765:         sampling_params = {\n766:             name: (\n767:                 value\n768:                 if (value := getattr(self, name)) is not None\n769:                 else default_sampling_params.get(name, default)\n770:             )\n771:             for name, default in self._DEFAULT_SAMPLING_PARAMS.items()\n772:         }\n773:         if (skip_special_tokens := self.skip_special_tokens) is None:\n774:             skip_special_tokens = default_sampling_params.get(\n775:                 \"skip_special_tokens\", True\n776:             )"
+        },
+        {
+          "start": 810,
+          "end": 826,
+          "text": "810:                 if self.logprobs and not self.logprob_token_ids\n811:                 else None\n812:             ),\n813:             prompt_logprobs=prompt_logprobs,\n814:             logprob_token_ids=self.logprob_token_ids or None,\n815:             ignore_eos=self.ignore_eos,\n816:             max_tokens=max_tokens,\n817:             min_tokens=self.min_tokens,\n818:             skip_special_tokens=skip_special_tokens,\n819:             spaces_between_special_tokens=self.spaces_between_special_tokens,\n820:             include_stop_str_in_output=self.include_stop_str_in_output,\n821:             output_kind=(\n822:                 RequestOutputKind.DELTA if self.stream else RequestOutputKind.FINAL_ONLY\n823:             ),\n824:             stream_interval=self.stream_interval,\n825:             structured_outputs=self.extract_structured_outputs(),\n826:             logit_bias=self.logit_bias,"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/entrypoints/openai/chat_completion/serving.py",
+      "sha256": "32430522fe5036821976ef94b82514ad31c6e5a20178100c58b4673851c66251",
+      "excerpts": [
+        {
+          "start": 372,
+          "end": 385,
+          "text": "372:             )\n373: \n374:             sampling_params: SamplingParams | BeamSearchParams\n375:             if request.use_beam_search:\n376:                 sampling_params = request.to_beam_search_params(\n377:                     max_tokens, self.default_sampling_params\n378:                 )\n379:             else:\n380:                 sampling_params = request.to_sampling_params(\n381:                     max_tokens,\n382:                     self.default_sampling_params,\n383:                 )\n384: \n385:             self._log_inputs("
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/sampling_params.py",
+      "sha256": "020e2efad55eb5d24453356ab6e7af830f878243f13ca4a925a40bce0384dd34",
+      "excerpts": [
+        {
+          "start": 529,
+          "end": 539,
+          "text": "529:             frequency_penalty=0.0 if frequency_penalty is None else frequency_penalty,\n530:             repetition_penalty=1.0\n531:             if repetition_penalty is None\n532:             else repetition_penalty,\n533:             temperature=1.0 if temperature is None else temperature,\n534:             watermarking=watermarking,\n535:             top_p=1.0 if top_p is None else top_p,\n536:             top_k=top_k,\n537:             min_p=min_p,\n538:             seed=seed,\n539:             stop=stop,"
+        },
+        {
+          "start": 565,
+          "end": 579,
+          "text": "565:         )\n566: \n567:     def __post_init__(self) -> None:\n568:         if 0 < self.temperature < _MAX_TEMP:\n569:             logger.warning(\n570:                 \"temperature %s is less than %s, which may cause numerical \"\n571:                 \"errors nan or inf in tensors. We have maxed it out to %s.\",\n572:                 self.temperature,\n573:                 _MAX_TEMP,\n574:                 _MAX_TEMP,\n575:             )\n576:             self.temperature = max(self.temperature, _MAX_TEMP)\n577: \n578:         if self.seed == -1:\n579:             self.seed = None"
+        },
+        {
+          "start": 648,
+          "end": 657,
+          "text": "648: \n649:         if self.temperature < _SAMPLING_EPS:\n650:             # Zero temperature means greedy sampling.\n651:             self.top_p = 1.0\n652:             self.top_k = 0\n653:             self.min_p = 0.0\n654:             self._verify_greedy_sampling()\n655: \n656:         # eos_token_id is added to this by the engine\n657:         self._all_stop_token_ids.update(self.stop_token_ids)"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/sample/states.py",
+      "sha256": "e4d07f9b845d76026dbf5f80caf61ea1fe5fdbfad082b79f49f685be39721e4c",
+      "excerpts": [
+        {
+          "start": 36,
+          "end": 63,
+          "text": "36: \n37:         self.num_logprobs = np.empty(self.max_num_reqs, dtype=np.int32)\n38:         # -1 means no logprobs are requested.\n39:         self.num_logprobs.fill(NO_LOGPROBS)\n40: \n41:     def add_request(self, req_idx: int, sampling_params: SamplingParams) -> bool:\n42:         temperature = sampling_params.temperature\n43:         top_k = sampling_params.top_k\n44:         top_p = sampling_params.top_p\n45:         min_p = sampling_params.min_p\n46: \n47:         self.temperature.np[req_idx] = temperature\n48:         self.top_p.np[req_idx] = top_p\n49:         if top_k <= 0 or top_k > self.vocab_size:\n50:             top_k = self.vocab_size\n51:         self.top_k.np[req_idx] = top_k\n52:         self.min_p.np[req_idx] = min_p\n53: \n54:         seed = sampling_params.seed\n55:         self.seeds_set[req_idx] = seed is not None\n56:         if seed is None:\n57:             seed = np.random.randint(_NP_INT64_MIN, _NP_INT64_MAX)\n58:         self.seeds.np[req_idx] = seed\n59: \n60:         num_logprobs = sampling_params.logprobs\n61:         if num_logprobs is None:\n62:             num_logprobs = NO_LOGPROBS\n63:         elif num_logprobs == -1:"
+        },
+        {
+          "start": 140,
+          "end": 145,
+          "text": "140: \n141:     def any_explicit_seed(self, idx_mapping_np: np.ndarray) -> bool:\n142:         return bool(np.any(self.seeds_set[idx_mapping_np]))\n143: \n144:     def max_num_logprobs(self, idx_mapping_np: np.ndarray) -> int:\n145:         return int(np.max(self.num_logprobs[idx_mapping_np]))"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/sample/sampler.py",
+      "sha256": "c50478df49c67ce4fd761ed9fa2b5285757daa1c4696991d8d12ba2073a7858a",
+      "excerpts": [
+        {
+          "start": 301,
+          "end": 325,
+          "text": "301:         # Don't use a fused sampler if no requests use top_k/top_p, if there are\n302:         # any greedy requests or per-request seeds, or if post-processed\n303:         # logprobs need to be returned for any requests.\n304:         fused_sampler_eligible = not (\n305:             (top_k is None and top_p is None)\n306:             or (return_logprobs and self.logprobs_mode in PROCESSED_LOGPROBS_MODES)\n307:             or self.sampling_states.any_greedy(idx_mapping_np)\n308:             or self.sampling_states.any_explicit_seed(idx_mapping_np)\n309:         )\n310:         use_fused_sampler = (\n311:             self.use_flashinfer or self.use_xpu_sampler\n312:         ) and fused_sampler_eligible\n313: \n314:         return self._sample_random(\n315:             processed_logits,\n316:             expanded_idx_mapping,\n317:             idx_mapping_np,\n318:             pos,\n319:             top_k,\n320:             top_p,\n321:             use_fused_sampler,\n322:         )\n323: \n324:     def _sample_random(\n325:         self,"
+        },
+        {
+          "start": 353,
+          "end": 353,
+          "text": "353:         return sampled, processed_logits"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/v1/worker/gpu/sample/gumbel.py",
+      "sha256": "820184641a0e4ea48bd837d66724a85f1f6fc2edc3bc1354577e2d635c0a68f1",
+      "excerpts": [
+        {
+          "start": 170,
+          "end": 215,
+          "text": "170: \n171: @triton.jit\n172: def gumbel_noised_argmax(\n173:     logits,\n174:     keys,\n175:     mask,\n176:     seed,\n177:     pos,\n178:     temp,\n179:     IS_DRAFTING: tl.constexpr,\n180:     USE_FP64: tl.constexpr,\n181:     APPLY_TEMPERATURE: tl.constexpr = True,\n182: ):\n183:     \"\"\"Argmax of logits under Gumbel-max sampling, or plain argmax at temp 0.\n184: \n185:     `keys` indexes the noise, so the same token draws the same noise wherever it\n186:     appears; `pos` and `seed` place the draw in the request's stream, which is\n187:     what lets a draft and its verification agree.\n188:     \"\"\"\n189:     if temp != 0.0 and APPLY_TEMPERATURE:\n190:         # Match the behavior of _temperature_kernel: if that kernel uses\n191:         # tl.div_rn, this must too.\n192:         logits = logits / temp\n193: \n194:     # fp32 is the default reduction dtype; fp64 is ~1/32-1/64x the throughput\n195:     # on H100/Ada/Blackwell and empirically indistinguishable for Gumbel-max.\n196:     if USE_FP64:\n197:         logits = logits.to(tl.float64)\n198:     if temp != 0.0:\n199:         if IS_DRAFTING:\n200:             pos = pos + _DRAFT_NOISE_SALT\n201:         if USE_FP64:\n202:             u = murmur3_uniform64(seed, pos, keys)\n203:             gumbel_noise = -tl.log(-tl.log(u))\n204:         else:\n205:             u = murmur3_uniform32(seed, pos, keys)\n206:             # Draw the large-noise tail (which decides the argmax winner) from\n207:             # u -> 0, where fp32 has fine resolution. Avoid backend-specific\n208:             # log1p while preserving precision in the winning tail.\n209:             gumbel_noise = -tl.log(-_log1p_neg_stable(u))\n210:         logits = tl.where(mask, logits + gumbel_noise, float(\"-inf\"))\n211: \n212:     return tl.max(logits, axis=0, return_indices=True)\n213: \n214: \n215: @triton.jit"
+        },
+        {
+          "start": 236,
+          "end": 246,
+          "text": "236:     USE_FP64: tl.constexpr,\n237:     PER_TOKEN_COL: tl.constexpr = False,\n238: ):\n239:     req_state_idx = tl.load(expanded_idx_mapping_ptr + token_idx).to(tl.int64)\n240:     is_valid_req = req_state_idx >= 0\n241:     temp = tl.load(temp_ptr + req_state_idx, mask=is_valid_req, other=0.0).to(\n242:         tl.float32\n243:     )\n244:     if logits_cache_ptr is not None:\n245:         # Store the logits *before* temperature. Dividing first would produce a\n246:         # value that is generally not representable in the cache's dtype, forcing"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/low_latency_gemm.py",
+      "sha256": "6181194b2c0838256e3a425b5ebaaa50db97b92ff76c6add01c68184896b27fe",
+      "excerpts": [
+        {
+          "start": 446,
+          "end": 455,
+          "text": "446: def _runtime_ok(\n447:     x: torch.Tensor, weight: torch.Tensor, config: SkinnyGemmConfig\n448: ) -> bool:\n449:     return (\n450:         not envs.VLLM_BATCH_INVARIANT\n451:         and x.dim() == 2\n452:         and row_stride_ok(x, config)\n453:         and _is_packed_row_major(weight)\n454:         and x.dtype == torch.bfloat16\n455:         and weight.dtype == torch.bfloat16"
+        },
+        {
+          "start": 463,
+          "end": 473,
+          "text": "463: class _Qwen4ExpLowLatencyApply:\n464:     def apply(\n465:         self,\n466:         layer: nn.Module,\n467:         x: torch.Tensor,\n468:         bias: torch.Tensor | None = None,\n469:     ) -> torch.Tensor:\n470:         if bias is None and not envs.VLLM_BATCH_INVARIANT:\n471:             return torch.ops.vllm.qwen4_exp_low_latency_gemm(x, layer.weight)\n472:         return super().apply(layer, x, bias)  # type: ignore[misc]\n473: "
+        },
+        {
+          "start": 485,
+          "end": 504,
+          "text": "485: def _qwen4_exp_low_latency_gemm(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:\n486:     plans = QWEN4_EXP_GEMM_PLANS_BY_CAPABILITY.get(\n487:         current_platform.get_device_capability(), {}\n488:     )\n489:     plan = plans.get((weight.shape[0], weight.shape[1]))\n490:     config = None if plan is None else plan.get(x.shape[0])\n491:     if (\n492:         config is not None\n493:         and _runtime_ok(x, weight, config)\n494:         and shape_dynamic_skinny_gemm.is_available()\n495:     ):\n496:         return shape_dynamic_skinny_gemm(x, weight, config)\n497:     return torch.nn.functional.linear(x, weight)\n498: \n499: \n500: def _qwen4_exp_low_latency_gemm_fake(\n501:     x: torch.Tensor, weight: torch.Tensor\n502: ) -> torch.Tensor:\n503:     return x.new_empty((*x.shape[:-1], weight.shape[0]))\n504: "
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/nvidia/hyperconnection.py",
+      "sha256": "32927826670ec210d6fd2c8ed055067cf47b705436ec13109ed238313a217ac9",
+      "excerpts": [
+        {
+          "start": 150,
+          "end": 163,
+          "text": "150:         )\n151:         w_up = self.input_mix_weight_up.weight\n152:         batch_invariant = envs.VLLM_BATCH_INVARIANT\n153:         self._use_hc_up_gate_mix_small_m = not batch_invariant and (\n154:             hc_up_gate_mix_small_m_supported(w_up, self.hc_count)\n155:         )\n156:         self._use_hc_up_gate_mix_tcgen05 = not batch_invariant and (\n157:             hc_up_gate_mix_tcgen05_supported(w_up, self.hc_count)\n158:         )\n159:         self._use_hc_up_gate_mix_triton = not batch_invariant and (\n160:             hc_up_gate_mix_triton_supported(w_up, self.hc_count)\n161:         )\n162:         self._sm100_down_min_m = SM100_DOWN_MIN_M.get(\n163:             (self.hidden_size, self.hc_lowrank), 9"
+        },
+        {
+          "start": 187,
+          "end": 212,
+          "text": "187:             return hc_silu(self.input_mix_weight_down(xn), self.hc_count), None\n188: \n189:         num_tokens = xn.shape[0]\n190:         use_sm100 = self._use_hc_down_silu_sm100 and isinstance(\n191:             self.input_mix_weight_down_block_inject, MergedColumnParallelLinear\n192:         )\n193:         if use_sm100 and num_tokens >= self._sm100_down_min_m:\n194:             return hc_down_silu_sm100(\n195:                 xn, self.input_mix_weight_down_block_inject.weight\n196:             )\n197:         cutedsl_max_m = self._sm100_down_min_m - 1 if use_sm100 else MAX_FUSED_M\n198:         if (\n199:             self._use_hc_down_silu\n200:             and not envs.VLLM_BATCH_INVARIANT\n201:             and 1 <= num_tokens <= cutedsl_max_m\n202:         ):\n203:             return hc_down_silu(\n204:                 xn,\n205:                 self.input_mix_weight_down_block_inject.weight,\n206:                 self.hc_lowrank,\n207:                 self.hc_count,\n208:             )\n209:         down_and_injection = self.input_mix_weight_down_block_inject(xn)\n210:         split_sizes = [self.hc_lowrank, self.hc_count, self.pad_size]\n211:         lowrank, injection, _ = down_and_injection.split(split_sizes, dim=-1)\n212:         return hc_silu(lowrank, self.hc_count), injection"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py",
+      "sha256": "8524cb10017008920b92b7ab7670e4a187967c5f971185b2bc21cf99a4113e81",
+      "excerpts": [
+        {
+          "start": 309,
+          "end": 331,
+          "text": "309:             )\n310:             # Flashinfer CUTLASS kernel takes scalar global scales,\n311:             # min because inv_scale.\n312:             quant_scales = [\n313:                 self.a1_gscale,\n314:                 self.w1_scale.view(torch.int32),\n315:                 self.g1_alphas,\n316:                 self.a2_gscale,\n317:                 self.w2_scale.view(torch.int32),\n318:                 self.g2_alphas,\n319:             ]\n320:             # FlashInfer API requires weight to be long for nvfp4\n321:             fc1_expert_weights = w1.view(torch.long)\n322:             fc2_expert_weights = w2.view(torch.long)\n323:         elif self.weight_quant_dtype == \"mxfp4\":\n324:             assert self.w1_scale is not None and self.w2_scale is not None\n325:             assert w1.is_contiguous() and w2.is_contiguous()\n326:             assert topk_ids.is_contiguous()\n327: \n328:             fc1_expert_biases = self.w1_bias\n329:             fc2_expert_biases = self.w2_bias\n330:             swiglu_alpha = self.gemm1_alpha\n331:             swiglu_beta = self.gemm1_beta"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/lib/python3.14/dist-packages/vllm/envs.py",
+      "sha256": "991a87d8b37aa28be30925be2aa3300119ce2c2da09ff5c17b658d3beb1ce605",
+      "excerpts": [
+        {
+          "start": 646,
+          "end": 653,
+          "text": "646:         [\"highest\", \"high\", \"medium\"],\n647:         case_sensitive=False,\n648:     ),\n649:     # Enable batch-invariant mode: deterministic results regardless of\n650:     # batch composition. Requires NVIDIA GPU with compute capability >= 9.0.\n651:     \"VLLM_BATCH_INVARIANT\": lambda: bool(int(os.getenv(\"VLLM_BATCH_INVARIANT\", \"0\"))),\n652:     \"VLLM_REPLICATE_EMBED\": lambda: (\n653:         os.getenv(\"VLLM_REPLICATE_EMBED\", \"0\").strip().lower() in (\"1\", \"true\")"
+        }
+      ]
+    }
+  ],
+  "process_environment": {
+    "1": {
+      "VLLM_BATCH_INVARIANT": []
+    },
+    "175": {
+      "VLLM_BATCH_INVARIANT": []
+    }
+  }
+}

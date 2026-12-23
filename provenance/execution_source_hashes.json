@@ -1,0 +1,12 @@
+{
+  "kind": "original_execution_source_digests",
+  "frozen_at": "2026-12-23T08:34:37.174905+00:00",
+  "sha256": {
+    "benchmark.py": "2d89c97c87ab2e1204ce3d48f26a5174a99bbd303bfa621ace36b5ede1f78bb5",
+    "official.py": "bea93bbe7efdfe2f5db614ea2303b88217361e9a15aa84e5a2d05110fc5aebab",
+    "prepare.py": "2b4a9751e94dff85d941bc202d9c0ea8917be718fa0f567dd434b259c6dd486c",
+    "config.yaml": "4dabb4d8b0595af14db9455ca7111e901404552057557ff384d59ed5b59b11eb"
+  },
+  "execution_fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "note": "Original execution digests preserved unchanged. Later tooling maintenance did not execute these responses again."
+}

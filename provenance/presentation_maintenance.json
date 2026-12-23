@@ -1,0 +1,9 @@
+{
+  "kind": "presentation_only_post_execution_maintenance",
+  "recorded_at_utc": "2026-12-23T15:38:35.640630+00:00",
+  "execution_fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "current_configuration_fingerprint": "e80357e43c74df640a76f3079b01ab3c49d137d7662d4a3642cb70927cd67e16",
+  "methodology_sha256": "b3ed7db9088ec609a627ed878954cadc8de7b641d31cef1990d259f3e35ed19b",
+  "execution_source_manifest_sha256": "b4b27ca447a2a3e607f1741c4cfb57172101e5df264bf87790ac028dfe0f1568",
+  "note": "Original recorded fingerprints, responses, generation parameters and measured performance remain unchanged. Current tooling differs only in reporting and presentation metadata; it was not the tooling used to execute the recorded run."
+}

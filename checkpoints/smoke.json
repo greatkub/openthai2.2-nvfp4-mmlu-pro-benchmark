@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-23T08:33:35.470584+00:00",
+  "prompt": "The following are multiple choice questions (with answers) about math. Think step by step and then finish your answer with \"the answer is (X)\" where X is the correct letter choice.\n\nQuestion: What is 2 + 2?\nOptions:\nA. 3\nB. 4\nC. 5\nAnswer: Let's think step by step.",
+  "response": "Let's think step by step.\n\nWe are asked to compute 2 + 2.\n\nStarting with the number 2, we add 2 more to it:\n- 2 + 1 = 3\n- 3 + 1 = 4\n\nSo, 2 + 2 = 4.\n\nLooking at the options:\n- A. 3 → too small\n- B. 4 → correct\n- C. 5 → too large\n\nthe answer is (B)",
+  "reasoning": null,
+  "finish_reason": "stop",
+  "prompt_tokens": 100,
+  "completion_tokens": 107,
+  "latency_seconds": 4.823065203032456,
+  "request_id": "chatcmpl-90f00ccf4e93b19c",
+  "usage": {
+    "prompt_tokens": 100,
+    "total_tokens": 207,
+    "completion_tokens": 107,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "request_parameters": {
+    "model": "OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0,
+    "max_tokens": 2048,
+    "seed": 12345,
+    "stop": [
+      "Question:"
+    ],
+    "top_p": 1.0,
+    "top_k": -1,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "n": 1,
+    "stream": false
+  },
+  "output_tokens_per_second": 22.185061884032745
+}

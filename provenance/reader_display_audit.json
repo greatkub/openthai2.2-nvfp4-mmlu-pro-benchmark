@@ -1,0 +1,1107 @@
+{
+  "kind": "spreadsheet_reader_text_compatibility_audit",
+  "generated_at_utc": "2026-12-23T16:20:29.410277+00:00",
+  "scope": {
+    "full_questions": 12032,
+    "text_fields": [
+      "question",
+      "options_text",
+      "gold_answer",
+      "response"
+    ],
+    "text_cells_checked": 48128,
+    "quick_questions": 140
+  },
+  "source_files_sha256": {
+    "data/test.jsonl": "3f22e18b9e944d8b76c92a32bfc7c872b5a6c2286eac68e819bad324008a98a0",
+    "data/prepared.jsonl": "6536e1250d066402f6f695b8d506835a724bd8d8e178a0a89873565efd96efa7",
+    "results/full/predictions.jsonl": "c9a318a32ce6ff9b5d8a0a15b9a1542a32a6ecc8ad614abe9206d935471709c3",
+    "results/quick/predictions.jsonl": "5c019fc26261c18b45ddba39ee9b4df6745de1b0795edab379e32534e8fb308a"
+  },
+  "findings": {
+    "xml10_incompatible_cells": 21,
+    "affected_question_ids": [
+      9572,
+      9584,
+      9790,
+      9806,
+      9808,
+      10094,
+      10148,
+      10234,
+      11333,
+      11340,
+      11355,
+      11395,
+      11425,
+      11464,
+      11484,
+      11572,
+      11612,
+      11697,
+      11735,
+      12119,
+      12209
+    ],
+    "incompatible_character_count": 150,
+    "incompatible_codepoint_counts": {
+      "U+0007": 50,
+      "U+0008": 90,
+      "U+000B": 10
+    },
+    "incompatible_fields": [
+      "options_text"
+    ],
+    "quick_selection_overlap_question_ids": [],
+    "scan_counts": {
+      "unpaired_surrogate_code_units": 0,
+      "u2028_characters": 0,
+      "u2029_characters": 0,
+      "formula_prefix_cells_direct": 0,
+      "formula_prefix_cells_after_whitespace": 0,
+      "over_32767_utf16_unit_cells": 0
+    },
+    "field_lengths_and_volume": {
+      "question": {
+        "cells": 12032,
+        "characters": 3185430,
+        "utf8_bytes": 3190585,
+        "max_characters": 4671,
+        "max_utf16_units": 4671,
+        "maximum_length_question_id": 6329
+      },
+      "options_text": {
+        "cells": 12032,
+        "characters": 4644776,
+        "utf8_bytes": 4658078,
+        "max_characters": 3288,
+        "max_utf16_units": 3288,
+        "maximum_length_question_id": 1503
+      },
+      "gold_answer": {
+        "cells": 12032,
+        "characters": 12032,
+        "utf8_bytes": 12032,
+        "max_characters": 1,
+        "max_utf16_units": 1,
+        "maximum_length_question_id": 70
+      },
+      "response": {
+        "cells": 12032,
+        "characters": 12131705,
+        "utf8_bytes": 12249035,
+        "max_characters": 8891,
+        "max_utf16_units": 8891,
+        "maximum_length_question_id": 7416
+      }
+    },
+    "affected_cells": [
+      {
+        "question_id": 9572,
+        "field": "options_text",
+        "illegal_character_count": 8,
+        "codepoint_counts": {
+          "U+0008": 8
+        },
+        "positions_in_display_source": [
+          {
+            "position": 139,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 175,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 208,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 244,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 395,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 431,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 523,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 559,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "6e1f07ece5eab97dd6fd6a1bb94f292b54ba13810c271a68b3ea7045b197d0f0",
+        "options_text_utf8_sha256": "9a72c88a371737727b78889d5537e301919dba0c1d75e026aebeae007b1fc8bb",
+        "option_indices_with_controls": [
+          2,
+          3,
+          6,
+          8
+        ]
+      },
+      {
+        "question_id": 9584,
+        "field": "options_text",
+        "illegal_character_count": 16,
+        "codepoint_counts": {
+          "U+0007": 8,
+          "U+0008": 8
+        },
+        "positions_in_display_source": [
+          {
+            "position": 11,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 38,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 70,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 100,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 285,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 312,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 344,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 374,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 399,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 426,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 458,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 488,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 593,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 620,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 652,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 682,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "123f24663f402981991348151ef786f275003965bade52f3f0a68eebfc94f4c2",
+        "options_text_utf8_sha256": "c361767224e1b99ed0058e08e6d15f75e7dd6cc88ad8bdd957ce48563743d123",
+        "option_indices_with_controls": [
+          0,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "question_id": 9790,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 11,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 57,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 79,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 173,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "659fb0bde8dd4affbaeb91ebbb6729879877e52bdaf06bdaa3aef55b2eadde8d",
+        "options_text_utf8_sha256": "36cb1ea89d2b866be0b4f0dab2f4001030900874ab3a449b0a307d044ca08b8c",
+        "option_indices_with_controls": [
+          0,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "question_id": 9806,
+        "field": "options_text",
+        "illegal_character_count": 1,
+        "codepoint_counts": {
+          "U+0008": 1
+        },
+        "positions_in_display_source": [
+          {
+            "position": 34,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "8e5ba8adef0a91e41ec6eb9bd64279187758f6aacf795efced94763c58d3d0be",
+        "options_text_utf8_sha256": "cf7b0b96f96b1c4f324b7d25345251010ae2fa59b2647bd19c286610acec6169",
+        "option_indices_with_controls": [
+          1
+        ]
+      },
+      {
+        "question_id": 9808,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 50,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 95,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 264,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 309,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "53c34085184ec26ee487d7bb6e30ce4bc719d71469c22cab80e65f7f7fa13b17",
+        "options_text_utf8_sha256": "4184039181eb93a0fb16202a412d5500c0e2381ac73a74547a3dc0fc54892ee4",
+        "option_indices_with_controls": [
+          1,
+          2,
+          6,
+          7
+        ]
+      },
+      {
+        "question_id": 10094,
+        "field": "options_text",
+        "illegal_character_count": 10,
+        "codepoint_counts": {
+          "U+0007": 10
+        },
+        "positions_in_display_source": [
+          {
+            "position": 40,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 165,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 292,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 419,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 533,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 658,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 783,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 910,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 1034,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 1161,
+            "codepoint": "U+0007"
+          }
+        ],
+        "options_json_utf8_sha256": "671cdf25167a666a17e0d8ac6522306075f50c4d77cefaaa11c3686766a61ca5",
+        "options_text_utf8_sha256": "395023df80faf2e5ac3188a27d16b0556177e5d16582438d423c85e759da1854",
+        "option_indices_with_controls": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "question_id": 10148,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 57,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 79,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 102,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 156,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "a9fcf36abb81ea87c61dc17dbb64018461d276a92b958ce856cfd2ab616f979d",
+        "options_text_utf8_sha256": "37757ba6853703cbad3419a3d15ab61f24713130aa79546aa27548440359b5c1",
+        "option_indices_with_controls": [
+          3,
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "question_id": 10234,
+        "field": "options_text",
+        "illegal_character_count": 10,
+        "codepoint_counts": {
+          "U+0008": 10
+        },
+        "positions_in_display_source": [
+          {
+            "position": 50,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 65,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 150,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 165,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 203,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 228,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 351,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 366,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 404,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 419,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "a48a42cb902e5d27b2c248746a05305c2acca46b0d4ef2f4f8337300ac485105",
+        "options_text_utf8_sha256": "9e1e05dabbb9d4f2832ee7190181c379807cbf931016928ca25f8589d40730a2",
+        "option_indices_with_controls": [
+          1,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "question_id": 11333,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0007": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 12,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 79,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 146,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 213,
+            "codepoint": "U+0007"
+          }
+        ],
+        "options_json_utf8_sha256": "c7ee9a770498679ed0d166c45e3524336e41de17b19e86423fb81ad08e58fb28",
+        "options_text_utf8_sha256": "ccf1a8831803ed523a3e5544503b4b5643bb107974f62e4e92199814fb63ecbf",
+        "option_indices_with_controls": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "question_id": 11340,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 18,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 46,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 96,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 124,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "649bf52fa27cb557319b4c055ed1a8c8a926a4ca8884a7e315d781f5b7497648",
+        "options_text_utf8_sha256": "714ea4298106c1f74e6862edd62b17867d794940055b627e807287a25c2ffee1",
+        "option_indices_with_controls": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "question_id": 11355,
+        "field": "options_text",
+        "illegal_character_count": 6,
+        "codepoint_counts": {
+          "U+000B": 6
+        },
+        "positions_in_display_source": [
+          {
+            "position": 17,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 30,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 380,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 393,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 546,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 559,
+            "codepoint": "U+000B"
+          }
+        ],
+        "options_json_utf8_sha256": "c878d2584343142956ab4c55e23ebe55ceb1533466cee8b745f3737994235146",
+        "options_text_utf8_sha256": "7a1a434218535acec94c467d28f79167a1ef0c8eefe01635fd67a6c9efbe2d27",
+        "option_indices_with_controls": [
+          0,
+          6,
+          9
+        ]
+      },
+      {
+        "question_id": 11395,
+        "field": "options_text",
+        "illegal_character_count": 12,
+        "codepoint_counts": {
+          "U+0007": 12
+        },
+        "positions_in_display_source": [
+          {
+            "position": 25,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 58,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 92,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 129,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 162,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 197,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 233,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 266,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 300,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 336,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 369,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 404,
+            "codepoint": "U+0007"
+          }
+        ],
+        "options_json_utf8_sha256": "af2d2c7436736a01caccb3df18681e402bb87d646b85482affe3437a72b074a8",
+        "options_text_utf8_sha256": "b8fe59786aa9ffa956e5c0ce3511744ff93f427c800a779c1c5568c75b22e0f1",
+        "option_indices_with_controls": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "question_id": 11425,
+        "field": "options_text",
+        "illegal_character_count": 8,
+        "codepoint_counts": {
+          "U+0008": 8
+        },
+        "positions_in_display_source": [
+          {
+            "position": 16,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 48,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 140,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 172,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 492,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 524,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 561,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 596,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "59930ca31e931a2b37c55d7e7a713d89a71ab583a60c9c0ddde597d3f7566c9a",
+        "options_text_utf8_sha256": "084e43961347e88cb60d65aeaea80d4099cdd890b76cd4560912eb659afa5856",
+        "option_indices_with_controls": [
+          0,
+          2,
+          8,
+          9
+        ]
+      },
+      {
+        "question_id": 11464,
+        "field": "options_text",
+        "illegal_character_count": 8,
+        "codepoint_counts": {
+          "U+0008": 8
+        },
+        "positions_in_display_source": [
+          {
+            "position": 17,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 47,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 76,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 106,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 135,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 165,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 194,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 224,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "f4860d340bcef64dd583fe7828fe10e3c3579e7bd641556806fe81fa46a07f3b",
+        "options_text_utf8_sha256": "010a2171c12aca03bd99afabe5ad7a11534d8c6f412afa888bf96ac1bdca5872",
+        "option_indices_with_controls": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "question_id": 11484,
+        "field": "options_text",
+        "illegal_character_count": 8,
+        "codepoint_counts": {
+          "U+0008": 8
+        },
+        "positions_in_display_source": [
+          {
+            "position": 52,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 65,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 367,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 380,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 525,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 538,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 601,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 614,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "5621d3945cd7011a77179edd1b510e771557bb5f9283e49f570e5876ca712700",
+        "options_text_utf8_sha256": "74f351f13c4ad7fd515ef1af8126dfc3130b9c12f72d0e1cd31844387c877124",
+        "option_indices_with_controls": [
+          0,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "question_id": 11572,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+000B": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 43,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 102,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 148,
+            "codepoint": "U+000B"
+          },
+          {
+            "position": 292,
+            "codepoint": "U+000B"
+          }
+        ],
+        "options_json_utf8_sha256": "3be10a42a042bef495eedeb0aec7b32791f8b328e7c8c871b3033107e01decb5",
+        "options_text_utf8_sha256": "2379c40c78d76908aebca2ea725b4949d52a20326fce6da309a0c6a5aedf6dc6",
+        "option_indices_with_controls": [
+          1,
+          3,
+          4,
+          9
+        ]
+      },
+      {
+        "question_id": 11612,
+        "field": "options_text",
+        "illegal_character_count": 3,
+        "codepoint_counts": {
+          "U+0008": 3
+        },
+        "positions_in_display_source": [
+          {
+            "position": 20,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 90,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 131,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "42427d40b5524b3d49d24819469c8b6973910511b0dc1b5c2ad659b03d3ea8d7",
+        "options_text_utf8_sha256": "db4714ae64132a756613933ad4abe3bffd1f9d491487d155c97e65d0d4ca3d7c",
+        "option_indices_with_controls": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "question_id": 11697,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0007": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 12,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 70,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 130,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 189,
+            "codepoint": "U+0007"
+          }
+        ],
+        "options_json_utf8_sha256": "d0744141b7224b302d6cbb47139322ea13426efaeb1313afe7a6faa4c77f3ebd",
+        "options_text_utf8_sha256": "e955d7c9828f79f123acb5d1d05d647778e108f45571587bbd4096311b29d72b",
+        "option_indices_with_controls": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "question_id": 11735,
+        "field": "options_text",
+        "illegal_character_count": 4,
+        "codepoint_counts": {
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 27,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 154,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 250,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 340,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "acb994f49240bb3d44c6776d0bc4f08f763d2e2bbcf723486ce2441c86292b56",
+        "options_text_utf8_sha256": "b83e8d0231c102a999fd7e5cb901482023c300eda1d9480d7b6d34986ceeffba",
+        "option_indices_with_controls": [
+          0,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "question_id": 12119,
+        "field": "options_text",
+        "illegal_character_count": 16,
+        "codepoint_counts": {
+          "U+0007": 12,
+          "U+0008": 4
+        },
+        "positions_in_display_source": [
+          {
+            "position": 98,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 133,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 140,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 160,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 264,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 305,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 312,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 333,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 452,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 459,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 476,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 498,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 539,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 546,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 562,
+            "codepoint": "U+0007"
+          },
+          {
+            "position": 591,
+            "codepoint": "U+0007"
+          }
+        ],
+        "options_json_utf8_sha256": "4ccbde7dacfc3cadf91b0876d28e67f4b0248f8e8ae1e10eaee71b0117ca626a",
+        "options_text_utf8_sha256": "a50e96f7e577efba8a3e2db977d715d53a9ae4850a6797f734eec7a7dc263070",
+        "option_indices_with_controls": [
+          1,
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "question_id": 12209,
+        "field": "options_text",
+        "illegal_character_count": 12,
+        "codepoint_counts": {
+          "U+0008": 12
+        },
+        "positions_in_display_source": [
+          {
+            "position": 625,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 676,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 724,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 775,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 826,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 873,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1071,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1122,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1168,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1218,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1269,
+            "codepoint": "U+0008"
+          },
+          {
+            "position": 1317,
+            "codepoint": "U+0008"
+          }
+        ],
+        "options_json_utf8_sha256": "2b3b8d824bf08e0cf928e5373e6f94496234b6a7ce075ec492f8981e4a12597d",
+        "options_text_utf8_sha256": "6f50f0e42db403c1dedb161da2dc2acda311979a302de60aadc3048ba21d5290",
+        "option_indices_with_controls": [
+          4,
+          5,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  "distinction_from_answer_scoring": {
+    "invalid_answer_questions": 21,
+    "xml_incompatible_options_questions": 21,
+    "intersection_question_ids": [],
+    "note": "The equal counts of 21 refer to different definitions. A source option character compatibility issue is not an invalid model answer. No causal relationship between these counts is established by this audit."
+  },
+  "hash_encodings": {
+    "options_json_utf8_sha256": "SHA256 of UTF-8 JSON of original evaluated options list, ensure_ascii=False and separators comma/colon, no whitespace; standard JSON control escapes are retained.",
+    "options_text_utf8_sha256": "SHA256 of the original option strings joined with ASCII letter plus period plus space, and LF separators, before any spreadsheet-only display escaping.",
+    "position_indices": "Zero-based Unicode codepoint positions within the original joined options display string."
+  },
+  "compatibility_interpretation": {
+    "xml10_rule": "XML 1.0 permits TAB, LF and CR among C0 controls; U+0007, U+0008 and U+000B cannot be embedded directly in XML text.",
+    "workbook_writer_observation": "The recorded full workbook writer log reached prediction cell writes, formatting, recalculation and formula inspection, then reported a Mono/WASM assertion at XLSX export.",
+    "causal_limit": "The data scan establishes XML-incompatible source text and its absence from the quick selection. It does not by itself prove that these characters caused the exporter assertion; no export ablation was performed by this audit.",
+    "display_only_handling": "Any visible ASCII Unicode escapes in a spreadsheet are reader-display representations only. Canonical dataset questions/options, prompts, model responses, scores and inference settings must remain unchanged."
+  },
+  "raw_source_files_unchanged": true,
+  "export_verification": {
+    "verified_at_utc": "2026-12-23T16:27:59.797315+00:00",
+    "minimal_reproduction": "Raw U+0008 in one cell reproduced the exporter failure. A six-character ASCII backslash-u0008 display string exported and reopened successfully.",
+    "workbook_display_encoding": "XML-incompatible C0 controls are represented by visible backslash-uXXXX sequences; tab, LF and CR are preserved.",
+    "full_workbook_export_and_reopen": "passed",
+    "source_data_modified": false
+  }
+}

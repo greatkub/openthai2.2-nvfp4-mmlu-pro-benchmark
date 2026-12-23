@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "timestamp": "2026-12-23T08:33:35.475399+00:00",
+  "fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "test_count": 12032,
+  "category_count": 14,
+  "prompt_count": 12032,
+  "min_prompt_tokens": 909,
+  "max_prompt_tokens": 2921,
+  "all_five_demonstrations_retained": true,
+  "native_thinking": "Native Qwen4 chat protocol, one user message containing the unchanged official five-shot prompt, chat_template_kwargs.enable_thinking=False. Native reasoning is checked in smoke and every response.",
+  "smoke_passed": true,
+  "provenance_available": true,
+  "rendered_prompt_tokens_sha256": "030f078f21c66e50f1c70738ac9a520b176f166e396e34edc53c981b98e4ae95",
+  "prompt_lengths_sha256": "f22127a9927126b31c5410247da7c2b3fc9d1b76e4be2d7830962b1adb16b163",
+  "source_manifest_verified": true,
+  "prepared_sha256": "6536e1250d066402f6f695b8d506835a724bd8d8e178a0a89873565efd96efa7"
+}

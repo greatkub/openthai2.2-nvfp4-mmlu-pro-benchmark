@@ -1,0 +1,95 @@
+{
+  "execution_fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+  "methodology": {
+    "model": {
+      "repository": "iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+      "revision": "bdd53243ed1491a4d93299df7e3c4d43bac3b0dc",
+      "served_model_name": "OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+      "quantization": "published ModelOpt MIXED_PRECISION: NVFP4 routed experts, FP8 n-gram table, BF16 remaining tensors"
+    },
+    "dataset": {
+      "repository": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "expected_test_questions": 12032,
+      "expected_validation_questions": 70,
+      "expected_categories": 14
+    },
+    "official": {
+      "repository": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "revision": "f418b116db00b065c2aea046518d8fcf74d39872"
+    },
+    "engine": {
+      "endpoint": "http://127.0.0.1:18083",
+      "image": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+      "max_model_len": 16384,
+      "max_num_seqs": 32,
+      "gpu_memory_utilization": 0.6,
+      "kv_cache_dtype": "auto",
+      "enable_prefix_caching": true
+    },
+    "execution": {
+      "concurrency_candidates": [
+        1,
+        4,
+        8,
+        12,
+        16,
+        32
+      ],
+      "calibration_per_category": 4,
+      "quick_per_category": 10,
+      "max_attempts": 3,
+      "request_timeout_seconds": 900,
+      "telemetry_interval_seconds": 2,
+      "minimum_available_memory_gib": 16,
+      "report_every_questions": 140
+    },
+    "evaluation": {
+      "few_shot": 5,
+      "temperature": 0,
+      "max_tokens": 2048,
+      "seed": 12345,
+      "top_p": 1.0,
+      "top_k": -1,
+      "repetition_penalty": 1.0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "stop": [
+        "Question:"
+      ],
+      "prompt_mode": "official_five_shot_in_native_chat_thinking_disabled",
+      "native_thinking": "Native Qwen4 chat protocol, one user message containing the unchanged official five-shot prompt, chat_template_kwargs.enable_thinking=False. Native reasoning is checked in smoke and every response.",
+      "deviations": [
+        "All five validation demonstrations are retained as requested; the official local script may reduce their count to fit its 4096-token context. Context here is 16384, with every prompt length validated before scoring.",
+        "Native Qwen4 chat wrapper surrounds the unchanged official five-shot prompt to explicitly disable thinking. The official local script instead sends raw completions without a chat wrapper. All request kwargs and rendered token hashes are recorded.",
+        "Persistent local HTTP chat requests replace the official in-process vLLM batching; greedy decoding, stop string, maximum output tokens and answer extraction are preserved.",
+        "Strict accuracy counts unparseable outputs as incorrect. Official-style fallback reproduces both scoring passes per category; the original epsilon-denominator score is also reported separately."
+      ]
+    },
+    "prepared_sha256": "6536e1250d066402f6f695b8d506835a724bd8d8e178a0a89873565efd96efa7"
+  },
+  "methodology_sha256": "b3ed7db9088ec609a627ed878954cadc8de7b641d31cef1990d259f3e35ed19b",
+  "completed_evidence": {
+    "questions": 12032,
+    "execution_fingerprint": "e296cfcd414d566658543713dc499a472a15673b7815d4e99c3b34b1e9bcc042",
+    "inference_scheduled": false
+  },
+  "raw_artifacts_sha256": {
+    "results/calibration-1/journal.jsonl": "28b28c74cedaac053c8edc5e00d131554213883e71201126c62922484cbd83c2",
+    "results/calibration-12/journal.jsonl": "1cd65588b1359bfebfa674549ea9e6e80a1cd1b4abf7fb96d87ddd5237b1fa64",
+    "results/calibration-16/journal.jsonl": "31c3bd44567796e28ecaf17181b989d13362d50aa2393c14149a04a068ec2e41",
+    "results/calibration-32/journal.jsonl": "03c93521963b1ed69c1e121398360ce00b9124c37dc94a68bb7a7b55dc79648d",
+    "results/calibration-4/journal.jsonl": "359bc786ef308af61dd196b4c4dd4e8a72f711ffb884d02708c865b7d7f57a46",
+    "results/calibration-8/journal.jsonl": "b3bfbd239c564c8b6449fe3c491c79fd0b92b914141bbc547647968c16b96823",
+    "results/full/journal.jsonl": "761b25ec80c5c5d34dee9807a54b1beab962ade86e482ada25b9f72414f0d9e9",
+    "results/quick/journal.jsonl": "6c884a045fb77d2c54829a94dce0a5b0d0310cff1dec7b1cc159ffa07d72fe96",
+    "results/calibration-1/predictions.jsonl": "5fe394223f52a5b0d74033c32bdd2b28643a2a36741a4bf8fb16dbe4e4690af2",
+    "results/calibration-12/predictions.jsonl": "85181e990ba8f9636352f835c95b77645e1980834051486e6ed5340573e6c715",
+    "results/calibration-16/predictions.jsonl": "7854a3e7431bdcab12f577e0254abe1855916a81450db7d6e905a9fa0a23d16e",
+    "results/calibration-32/predictions.jsonl": "a9ff70a0b952a22ccd32a5519b8a595057b521653e28b2a1906ae6d18e1db252",
+    "results/calibration-4/predictions.jsonl": "e157851406a3810942ff89cc7872ae54022220a52c86363538f5bc24d3305baf",
+    "results/calibration-8/predictions.jsonl": "1d471cce371b67168d2f55a2cd548b3fa943738670276418e81a6135f53c834e",
+    "results/full/predictions.jsonl": "c9a318a32ce6ff9b5d8a0a15b9a1542a32a6ecc8ad614abe9206d935471709c3",
+    "results/quick/predictions.jsonl": "5c019fc26261c18b45ddba39ee9b4df6745de1b0795edab379e32534e8fb308a"
+  }
+}

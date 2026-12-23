@@ -1,0 +1,13 @@
+test_active_tmux_returns_before_normalization_or_engine (test_launcher_resume.SyntheticLauncherResume.test_active_tmux_returns_before_normalization_or_engine) ... ok
+test_corrupt_middle_record_refuses_normalization (test_launcher_resume.SyntheticLauncherResume.test_corrupt_middle_record_refuses_normalization) ... ok
+test_interrupted_exhausted_only_trial_is_kept (test_launcher_resume.SyntheticLauncherResume.test_interrupted_exhausted_only_trial_is_kept) ... ok
+test_manual_process_lock_prevents_normalization_and_launch (test_launcher_resume.SyntheticLauncherResume.test_manual_process_lock_prevents_normalization_and_launch) ... ok
+test_only_partial_resumable_trials_requeued_and_journals_preserved (test_launcher_resume.SyntheticLauncherResume.test_only_partial_resumable_trials_requeued_and_journals_preserved) ... ok
+test_resume_delegates_active_safe_path (test_launcher_resume.SyntheticLauncherResume.test_resume_delegates_active_safe_path) ... ok
+test_selected_concurrency_leaves_calibration_exactly_unchanged (test_launcher_resume.SyntheticLauncherResume.test_selected_concurrency_leaves_calibration_exactly_unchanged) ... ok
+test_torn_partial_tail_left_for_benchmark_repair (test_launcher_resume.SyntheticLauncherResume.test_torn_partial_tail_left_for_benchmark_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.569s
+
+OK

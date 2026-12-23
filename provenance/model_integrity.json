@@ -1,0 +1,269 @@
+{
+  "repository": "iapp/OpenThai2.2-Qwen4-35b-a3b-NVFP4",
+  "revision": "bdd53243ed1491a4d93299df7e3c4d43bac3b0dc",
+  "verified": true,
+  "weight_files": 12,
+  "verified_at_utc": "2026-12-23T08:31:23.273622+00:00",
+  "manifest_sha256": "7d1f1b68bcf235c8066f7df938a5be53b65d1c130cdc9a9319d53853ebc9a4be",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 1652,
+      "mtime_ns": 1798014065988657811,
+      "hash_method": "git_blob_sha1",
+      "hash": "b9a58ff0332de6f9023648f2cd86918f40bea70c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11544,
+      "mtime_ns": 1798014065987332083,
+      "hash_method": "git_blob_sha1",
+      "hash": "f938136e3adacfd92be087f6e113b5d6d97f678f"
+    },
+    {
+      "path": "README-tokenizer.md",
+      "bytes": 7431,
+      "mtime_ns": 1798014065990791283,
+      "hash_method": "git_blob_sha1",
+      "hash": "109b640233124ac245ae381c287fe2cbb6dbda92"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13973,
+      "mtime_ns": 1798014065956332086,
+      "hash_method": "git_blob_sha1",
+      "hash": "a4b4c8984060a63dca9d30154a6640530f4c54e3"
+    },
+    {
+      "path": "config.json",
+      "bytes": 26083,
+      "mtime_ns": 1798014066258332065,
+      "hash_method": "git_blob_sha1",
+      "hash": "3bee8b08ecfba365fc54082fa0c3f65cd40ffd72"
+    },
+    {
+      "path": "configuration.json",
+      "bytes": 29,
+      "mtime_ns": 1798014066290285983,
+      "hash_method": "git_blob_sha1",
+      "hash": "d2e70990713c4a50ee19edb60b99d85c658bea95"
+    },
+    {
+      "path": "encoding_qwen4.py",
+      "bytes": 32745,
+      "mtime_ns": 1798014066288332063,
+      "hash_method": "git_blob_sha1",
+      "hash": "ab094b2bfaa3c499007664ae8722eeaac3740ed6"
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 201,
+      "mtime_ns": 1798014066284332063,
+      "hash_method": "git_blob_sha1",
+      "hash": "8fd7f7dbbded6006f8dd45e83fca0bafe48f4a04"
+    },
+    {
+      "path": "hf_quant_config.json",
+      "bytes": 19277,
+      "mtime_ns": 1798014066552332045,
+      "hash_method": "git_blob_sha1",
+      "hash": "cfff027ba2d4a66728907110591b6c6b84291384"
+    },
+    {
+      "path": "model-00001-of-00012.safetensors",
+      "bytes": 4320101316,
+      "mtime_ns": 1798014302749380836,
+      "hash_method": "sha256",
+      "hash": "61ddaa8c7452036785be05d3c3f037b60a432d55c7a5df0ad5f81df2348c9136"
+    },
+    {
+      "path": "model-00002-of-00012.safetensors",
+      "bytes": 4320101192,
+      "mtime_ns": 1798014333333395120,
+      "hash_method": "sha256",
+      "hash": "3e13153fb0a6fb281e939939dcae1f036700d43c856882116cccdfec15ffa2e2"
+    },
+    {
+      "path": "model-00003-of-00012.safetensors",
+      "bytes": 4320101192,
+      "mtime_ns": 1798014297140378385,
+      "hash_method": "sha256",
+      "hash": "ed36a5a87e210bdf088c594fc249a1b8c18c3047759c2286e9477a53def95016"
+    },
+    {
+      "path": "model-00004-of-00012.safetensors",
+      "bytes": 4320101200,
+      "mtime_ns": 1798014282873372398,
+      "hash_method": "sha256",
+      "hash": "25fc3a5f1a3231fc518a866ac2043af9a62b766c3112ac84d45ccdb3edf820d0"
+    },
+    {
+      "path": "model-00005-of-00012.safetensors",
+      "bytes": 4618774832,
+      "mtime_ns": 1798014464950472594,
+      "hash_method": "sha256",
+      "hash": "e5088b5dbbf7164e175d8dfe1a17a8a2019313a7eb7d3ea128b43230ac300c35"
+    },
+    {
+      "path": "model-00006-of-00012.safetensors",
+      "bytes": 4300650288,
+      "mtime_ns": 1798014483290485222,
+      "hash_method": "sha256",
+      "hash": "28a112ef022b88146b5190fdaeae4548f602adc1695a99f688336139e26ed911"
+    },
+    {
+      "path": "model-00007-of-00012.safetensors",
+      "bytes": 2541912920,
+      "mtime_ns": 1798014463365471522,
+      "hash_method": "sha256",
+      "hash": "d53366eedb9ef29bac0750d40f82ea8842945767794210a6ba4990188910fd68"
+    },
+    {
+      "path": "model-00008-of-00012.safetensors",
+      "bytes": 4304285432,
+      "mtime_ns": 1798014498010495648,
+      "hash_method": "sha256",
+      "hash": "e7f9cd653159a09e6add397e2ee8844a392c4842531c156bb6d4c2cb6749aea3"
+    },
+    {
+      "path": "model-00009-of-00012.safetensors",
+      "bytes": 4304380400,
+      "mtime_ns": 1798014632324601524,
+      "hash_method": "sha256",
+      "hash": "b319ef828a00fbe3b55a72ff73d5fe1f5bbef5201591b38927bb733abd16355f"
+    },
+    {
+      "path": "model-00010-of-00012.safetensors",
+      "bytes": 4304380576,
+      "mtime_ns": 1798014642057609875,
+      "hash_method": "sha256",
+      "hash": "192d192daf1b8a5485a85a195f46c0ae164608105fd2676e745de22bb1683344"
+    },
+    {
+      "path": "model-00011-of-00012.safetensors",
+      "bytes": 4304381912,
+      "mtime_ns": 1798014647613614679,
+      "hash_method": "sha256",
+      "hash": "9fed5d40c08588dddbe0fcaaf8c3a012db5c8538f55c9c57bec3ede60c685197"
+    },
+    {
+      "path": "model-00012-of-00012.safetensors",
+      "bytes": 918670704,
+      "mtime_ns": 1798014644059611603,
+      "hash_method": "sha256",
+      "hash": "7035a7d1ac4d20d0207e89aa4a91e03c2a08e4c0d8f20a71a8e14214411ae37e"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 13708824,
+      "mtime_ns": 1798014635461604207,
+      "hash_method": "sha256",
+      "hash": "84eea6ec0a43b2dc3a232a975972b76569707ff7a9d2898ef025f714a9a47ed6"
+    },
+    {
+      "path": "nvfp4_record.json",
+      "bytes": 11754,
+      "mtime_ns": 1798014636071604729,
+      "hash_method": "git_blob_sha1",
+      "hash": "f1239c50a7fa6a3db806637761d9a7a24d1acb6b"
+    },
+    {
+      "path": "preprocessor_config.json",
+      "bytes": 476,
+      "mtime_ns": 1798014636358604976,
+      "hash_method": "git_blob_sha1",
+      "hash": "5193406987c561d139035b002868f738fa857545"
+    },
+    {
+      "path": "processing_qwen4.py",
+      "bytes": 31336,
+      "mtime_ns": 1798014636656605231,
+      "hash_method": "git_blob_sha1",
+      "hash": "19d817396734e30033ec18022359490cedc1b7bb"
+    },
+    {
+      "path": "processor_config.json",
+      "bytes": 132,
+      "mtime_ns": 1798014636950605483,
+      "hash_method": "git_blob_sha1",
+      "hash": "dc4d03544015ebe91c93fe9c47d093045e9e6fa5"
+    },
+    {
+      "path": "q4_nvfp4.py",
+      "bytes": 40653,
+      "mtime_ns": 1798014637253605743,
+      "hash_method": "git_blob_sha1",
+      "hash": "af835e720beffcbdafa6912dff7aac1dd9e1780b"
+    },
+    {
+      "path": "qwen4_detector.py",
+      "bytes": 7781,
+      "mtime_ns": 1798014637545605994,
+      "hash_method": "git_blob_sha1",
+      "hash": "d8513248d12ac2913c5acd0a9f47e6dd1de9b3fe"
+    },
+    {
+      "path": "tiktoken.model",
+      "bytes": 4827458,
+      "mtime_ns": 1798014639953608063,
+      "hash_method": "sha256",
+      "hash": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+    },
+    {
+      "path": "tokenization_qwen4.py",
+      "bytes": 14766,
+      "mtime_ns": 1798014640517608548,
+      "hash_method": "git_blob_sha1",
+      "hash": "b2dbd06411f0e0de33f78b4f2e3bd649dc60f638"
+    },
+    {
+      "path": "tokenizer-compat/chat_template.jinja",
+      "bytes": 11897,
+      "mtime_ns": 1798014640812608802,
+      "hash_method": "git_blob_sha1",
+      "hash": "b197b4ac286fe3d94b5958305738eb4467f7fd0c"
+    },
+    {
+      "path": "tokenizer-compat/merges.txt",
+      "bytes": 3600846,
+      "mtime_ns": 1798014641150609093,
+      "hash_method": "git_blob_sha1",
+      "hash": "082fa0b34cdf962184f3a67d538477c5dc2ee7d8"
+    },
+    {
+      "path": "tokenizer-compat/tokenizer.json",
+      "bytes": 13305274,
+      "mtime_ns": 1798014642847610557,
+      "hash_method": "sha256",
+      "hash": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+    },
+    {
+      "path": "tokenizer-compat/tokenizer_config.json",
+      "bytes": 8645,
+      "mtime_ns": 1798014643398611032,
+      "hash_method": "git_blob_sha1",
+      "hash": "3d4cff7c4b6ccdd4b1eecebdd23568b6508997ca"
+    },
+    {
+      "path": "tokenizer-compat/vocab.json",
+      "bytes": 6970804,
+      "mtime_ns": 1798014643534611150,
+      "hash_method": "git_blob_sha1",
+      "hash": "c36b3f76fb349636411f482a284d25df1bf7fdd1"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 7334,
+      "mtime_ns": 1798014643684611279,
+      "hash_method": "git_blob_sha1",
+      "hash": "2b41c8b4e2d42db09607c728785cb5e2bb47b60a"
+    },
+    {
+      "path": "video_preprocessor_config.json",
+      "bytes": 471,
+      "mtime_ns": 1798014643830611405,
+      "hash_method": "git_blob_sha1",
+      "hash": "99c30fc9460d75518770fbbb0f3804d77f671896"
+    }
+  ]
+}
